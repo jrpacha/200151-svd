@@ -1,0 +1,343 @@
+% Work in progress
+% ----------------------------------------------------------------
+% Packages
+% ----------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[scaled=0.92]{helvet}	% set Helvetica as the sans-serif font
+\renewcommand{\rmdefault}{ptm}		% set Times as the default text font
+\usepackage{amsmath}
+%\usepackage[lite,subscriptcorrection,slantedGreek,nofontinfo]{mtpro2}
+
+\usepackage{anysize}
+\usepackage{ifthen}
+\usepackage[strict]{changepage} %To control whether the pages are odd or even
+\usepackage{ragged2e}
+\usepackage{fontawesome}
+
+\usepackage[
+  left=1.25cm, 
+  top=1.75cm, 
+  right=1.25cm, 
+  bottom=2.25cm, 
+  marginparsep=5pt, 
+  marginparwidth=20mm, 
+  headheight=20.53pt]{geometry}
+
+%\usepackage[left=1cm,%
+%	    right=0.75cm,%
+%	    vmargin=2.0cm,%
+%	    footnotesep=0.5cm]{geometry}
+
+%\usepackage[utf8]{inputenc}
+\usepackage{mathrsfs}
+\usepackage{pifont}
+\usepackage{fp}
+\usepackage{tabstackengine}
+\usepackage{dutchcal}
+
+\usepackage{tikz}
+\usepackage{array}
+\usetikzlibrary{arrows.meta}
+
+\usepackage{subfigure}
+\usepackage{graphicx}
+	\graphicspath{{../figures}}
+	\DeclareGraphicsExtensions{.pdf}
+
+\usepackage{psfrag}
+\usepackage{wrapfig}
+\usepackage{enumerate}
+\usepackage{paralist}
+\usepackage{cancel}
+\usepackage[catalan]{babel}   %Set language
+\selectlanguage{catalan}      %Select language
+
+\usepackage{units}
+\usepackage{stackengine}
+\usepackage{nicefrac}
+
+\usepackage{bbding}
+\usepackage{mathtools}
+
+\usepackage{amsthm}
+\usepackage[framemethod=tikz]{mdframed}
+
+\usepackage{amscd}
+\usepackage{pxfonts}
+
+%\usepackage{amsfonts}
+%\usepackage{amssymb}
+
+\usepackage[]{comment}
+\usepackage{color}
+\usepackage{listings}
+\usepackage[font=small,labelfont=bf,textfont=sf]{caption}
+\usepackage{fancybox}
+\usepackage{nicematrix}
+\usepackage{booktabs}
+\usepackage{footnote}
+\makesavenoteenv{solution}
+\usepackage{relsize}
+\usepackage{setspace}
+
+\usepackage{numprint}
+
+
+\usepackage{thmtools}
+\usepackage{mdframed}
+
+\declaretheoremstyle[
+	postfoothook={\vskip 0.35cm},
+	mdframed={
+		skipabove=0.35cm,
+		innerbottommargin=0.2cm,
+		innertopmargin=0.2cm,
+		innerleftmargin=0.2cm,
+		innerrightmargin=0.2cm,
+	}
+]{skips}
+
+\newcommand{\np}{\numprint}
+\newcommand{\nps}[1]{\small\numprint{#1}}
+
+%\usepackage{algorithmic}
+%\usepackage{algpseudocode}
+
+\usepackage[noline,boxed]{algorithm2e}
+\SetAlgorithmName{Capsa}{algorime}{Llista d'algorismes}
+\setlength{\AlCapSkip}{0.7em}
+\DontPrintSemicolon
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+
+% Some math macros
+% ----------------------------------------------------------------
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\fact}[1]{#1{!}}%
+
+\newcommand{\verteq}{\rotatebox{90}{$\,=$}}
+
+\newcommand{\M}{\ensuremath{\mathbb{M}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\K}{\ensuremath{\mathbb{K}}}
+
+\newcommand{\SI}{\ensuremath{\mathbb{S}^1}}
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+\newcommand{\J}{\mathcal{J}}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Or}{\mathcal{O}}
+
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\trace}[1]{\tr\left( #1 \right)}
+
+\newcommand{\argcosh}{\ensuremath{\operatorname{argcosh}}\,}
+\newcommand{\argsinh}{\ensuremath{\operatorname{argsinh}}\,}
+\newcommand{\argtanh}{\ensuremath{\operatorname{argtanh}}\,}
+\newcommand{\argcoth}{\ensuremath{\operatorname{argcoth}}\,}
+\newcommand{\laplace}[2]{\ensuremath{\mathcal{L}\left[#1\right]
+  \left(#2\right)}}
+\newcommand{\invlaplace}[2]{\ensuremath{\mathcal{L}^{-1}\left[#1\right]
+  \left(#2\right)}}
+\renewcommand{\Re}{\mathop{\mathrm{Re}}}
+\renewcommand{\Im}{\mathop{\mathrm{Im}}}
+
+\newcommand{\tz}{\ensuremath{\mathcal{Z}}}
+\newcommand{\zt}[1]{\ensuremath{\tz\left[#1\right]}}
+\newcommand{\zti}[1]{\ensuremath{\tz^{-1}\left[#1\right]}}
+
+\newcommand{\rme}{\mathrm{e}}
+\newcommand{\rmi}{\mathrm{i}}
+\newcommand{\rmd}{\mathrm{d}}
+
+\newcommand{\Mat}[2]{\ensuremath M_{#1}(#2)}
+
+\DeclareMathOperator*{\maxc}{\text{m\`{a}x}}
+\DeclareMathOperator*{\minc}{\text{m\'{\i}n}}
+
+\DeclareMathOperator*{\limc}{\text{l\'{\i}m}}
+\DeclareMathOperator{\Hessian}{Hess}
+\DeclareMathOperator{\kernel}{Nuc}
+\DeclareMathOperator{\rank}{rang}
+\DeclareMathOperator{\diag}{diag}
+
+\newcommand{\QED}{\mbox{\hfill \ensuremath{\Box}}}
+
+\newcommand{\sgn}{\mathop{\rm sign}\nolimits}
+
+\newcommand{\F}[2]{\ensuremath{\mathscr{F}\!
+                   \left[#1\right]\left(#2\right)}}
+\newcommand{\TL}[3]{\ensuremath{\mathscr{L}\!
+    \left\{#1\left(#2\right)\right\}\left(#3\right)}}
+\newcommand{\IL}[3]{\ensuremath{\mathscr{L}^{-1}
+    \left\{#1\left(#2\right)\right\}\left(#3\right)}}
+\newcommand{\tl}[2]{\ensuremath{\mathscr{L}\!
+    \left\{#1\right\}\left(#2\right)}}
+\newcommand{\il}[2]{\ensuremath{\mathscr{L}^{-1}
+    \left\{#1\right\}\left(#2\right)}}
+
+%Theorems, propositions, lemmas, remarks and so on
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{rem}{Remarca}
+\newtheorem*{rem*}{Remarca}
+\AtBeginEnvironment{rem*}{%
+  \pushQED{\qed}\renewcommand{\qedsymbol}%
+  {$\varspadesuit$}%
+}
+\AtEndEnvironment{rem*}{\popQED\endexample}
+
+\renewcommand{\qedsymbol}{$\varclubsuit$}
+
+
+%\declaretheorem[style=skips,name={Remarca}]%
+%                {rem}
+
+%\declaretheorem[style=skips,name={Remarca},numbered=no]%
+%                {rem*}
+
+\newtheorem*{nota}{Nota}
+\newtheorem*{ajut}{\rm\faLightbulbO\emph{Ajut}}
+\newtheorem{example}{Example}
+\theoremstyle{definition}
+\newtheorem{definition}{Definici\'{o}}
+
+%Redifine the environment cases
+\makeatletter
+\renewcommand*\env@cases[1][2.0]{%
+  \let\@ifnextchar\new@ifnextchar
+  \left\lbrace
+  \def\arraystretch{#1}%
+  \array{@{}l@{\quad}l@{}}%
+}
+\makeatother
+
+\newenvironment{demo}
+{\textsc{Demostraci\'{o}}}{\quad \hfill $\blacksquare$}
+
+
+% ----------------------------------------------------------------
+% Define the points and other elements of the exam in  Catalan
+% ----------------------------------------------------------------
+\pointpoints{punt}{punts}
+% \bonuspointpoints{punt extra}{punts extra}
+% \totalformat{Qüestió \thequestion: \totalpoints punts}
+% \chqword{Qüestió}
+% \chpgword{Pàgina}
+% \chpword{Punts}
+% \chbpword{Punts extra}
+% \chsword{Puntos obtinguts}
+% \chtword{Total}
+%\qformat{\thequestion.}%\thequestiontitle\dotfill\thepoints}
+
+\renewcommand{\solutiontitle}{\noindent\textbf{Solució:}\enspace}
+\bracketedpoints
+\unframedsolutions
+
+% ----------------------------------------------------------------
+% Geometry
+% ----------------------------------------------------------------
+\ifprintanswers
+  \textheight 250mm
+  \topmargin -45pt
+\fi
+
+
+\newdimen\oldparindent    
+\oldparindent=\parindent  %Keep the original parindent
+\AtBeginEnvironment{solution}{\setlength{\parindent}{\oldparindent}}
+%\setlength{\parindent}{\oldparindent}
+%\stackMath
+
+% ----------------------------------------------------------------
+% Labels for the subparts
+% ----------------------------------------------------------------
+\renewcommand{\thesubpart}{(\roman{subpart})}
+\renewcommand{\subpartlabel}{\thesubpart}
+
+% ----------------------------------------------------------------
+% Student SURNAME, name, and date and duration
+% ----------------------------------------------------------------
+\newcommand{\StudentName}{
+\noindent
+\makebox[0.65\textwidth]{COGNOM(s) (en maj\'{u}scules!):
+  \enspace\hrulefill}
+\makebox[0.345\textwidth]{Nom:\enspace\hrulefill}\\
+%\makebox[\textwidth]{\hfill\dateAndHours}
+
+%\newcommand{\dateAndHour}{
+%\noindent
+%\makebox[\textwidth]{\hfill\dateAndHours}
+}
+
+% ----------------------------------------------------------------
+% Header: Info about exam: Course, Code, Partial/Final, Academic 
+% Year, Term, Part, Stud SURNAME & name, Date & Duration  
+% ---------------------------------------------------------------
+\newcommand{\bigHeader}%
+{%
+\firstpageheader{\assignatura{} (\codiAssignatura)}
+{%
+  Examen \exam{} curs \academicPeriod{} \Term{}
+}
+{%
+  \dateAndHours %\Part{}
+}
+%
+%{\ifprintanswers
+%  Examen \exam{} curs \academicPeriod{} \Term
+%  \else
+%    Examen \exam{} Curs \academicPeriod{} \Term. 
+%  \fi
+%}
+%{\Part}
+%{\ifprintanswers
+%  \Part
+% \else
+%   \raisebox{5mm}{
+%   \begin{minipage}[b]{1,5cm}
+%   	\begin{tabular}{|c|c|c|}\hline
+%     		\bf Fila & \bf Col. & \bf Nota\\ \hline
+%     		& & \\
+%     		& &\\ \hline 
+%   	\end{tabular}
+%    \end{minipage}}
+%    \Part 
+%\fi}
+
+\pagestyle{headandfoot}
+
+\ifprintanswers
+  \cfoot{\thepage}
+\else
+  \cfoot{}
+  \rfoot{\checkoddpage
+  \ifoddpage \emph{Ull! problema $3$ al darrere}
+    \raisebox{-0,1ex}[\height-.5ex][0pt]{{\ding{43}}}\else\fi}
+\fi    
+
+\ifprintanswers
+\else  
+  \StudentName
+\fi
+
+} %End of Macro

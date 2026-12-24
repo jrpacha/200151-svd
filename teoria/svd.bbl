@@ -1,0 +1,24 @@
+\begin{thebibliography}{LOP14}
+
+\bibitem[Dem97]{Demmel1997}
+James~W. Demmel.
+\newblock {\em
+  \href{https://discovery.upc.edu/permalink/34CSUC_UPC/i7glq6/alma991001655499706711}
+  {Applied {N}umerical {L}inear {A}lgebra}}.
+\newblock Society for Industrial and Applied Mathematics, Philadelphia, 1997.
+
+\bibitem[Gem26]{gemini_svd_2026}
+Gemini.
+\newblock Assistència a la transcripció, traducció i maquetació d'apunts
+  sobre el teorema {SVD}.
+\newblock Generat per IA generativa, 2026.
+\newblock Basat en el material original de M.~Ollé i J.~Demmel. Consultat el
+  22 de maig de 2026.
+
+\bibitem[LOP14]{LazaroOP2014}
+J.~Tom{\'{a}}s L{\'{a}}zaro, M.~Oll{\'{e}}, and J.R. Pacha.
+\newblock {\em \href{https://hdl.handle.net/2117/24072} {C{\`{a}}lcul
+  {N}um{\`{e}}ric. {M}anual de {P}r{\`{a}}ctiques}}.
+\newblock UPCommons, 2014.
+
+\end{thebibliography}

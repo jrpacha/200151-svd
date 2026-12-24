@@ -1,0 +1,23 @@
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python >= 3.14
+  - conda
+  - setuptools
+  - pip
+  - wheel
+  - conda-content-trust
+  - python.app
+  - jedi
+  - ipython
+  - numpy
+  - ipykernel
+  - matplotlib
+  - sympy
+  - pandas
+  - seaborn
+  - jupyter
+  - h5py
+  - nbstripout

@@ -1,0 +1,298 @@
+% Work in progress
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{macros}[2026/05/26 Plantilla para Matematicas y Computacion]
+
+\RequirePackage{etoolbox}
+\RequirePackage{stackengine}
+
+% Dimensions de la pàgina
+\RequirePackage[
+  left=1.25cm, 
+  top=1.75cm, 
+  right=1.25cm, 
+  bottom=2.25cm, 
+  marginparsep=5pt, 
+  marginparwidth=20mm, 
+  headheight=20.53pt]{geometry}
+
+%\RequirePackage{anysize} % Per establir la mida i els marges
+    	              % del document 
+
+% Paquets de la AMS i símbols
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{amscd}
+
+% Gràfics, colors i enllaços
+\RequirePackage{graphicx}
+	\graphicspath{{../figures}}
+	\DeclareGraphicsExtensions{.pdf}
+\RequirePackage{subfigure}
+\RequirePackage{psfrag}
+\RequirePackage{wrapfig}
+
+\RequirePackage{xcolor}
+\RequirePackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,
+	urlcolor=cyan,
+	citecolor=green!60!black
+}
+
+% Tikz i llibreries d'ús freqüent
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, shapes.geometric, patterns}
+
+% Definició dels Teoremes, Proposicions, Remarkes, etc. en català 
+%\theoremstyle{plain} % Estil estàndard (text en cursiva)
+\theoremstyle{definition} % Estil de definició (text normal)
+\newtheorem{teor}{Teorema}%[section]
+\newtheorem{lem}[teor]{Lema}
+\newtheorem{prop}{Proposici\'{o}}%[teor]{Proposici\'{o}}
+\newtheorem{cor}[teor]{Coro\lgem ari}
+
+\theoremstyle{definition} % Estil de definició (text normal)
+\newtheorem{defn}[teor]{Definici\'{o}}
+\newtheorem{exemple}[teor]{Exemple}
+\newtheorem{exercici}[teor]{Exercici}
+\newtheorem{problem}[teor]{Problema}
+
+\theoremstyle{remark} % Estil nota (text normal títol en itàlica)
+\newtheorem{rem}[teor]{Remarca}
+\newtheorem{nota}[teor]{Nota}
+\newtheorem{ajut}[teor]{Ajut}
+\newtheorem{claim}[teor]{Afirmaci\'{o}}
+
+% Fonts
+\RequirePackage[T1]{fontenc}		
+\RequirePackage{pifont}
+\RequirePackage{textcomp} 		% Fonts Text Companion 
+%\RequirePackage{fontspec}
+\RequirePackage{bbding}
+\RequirePackage{fontawesome}    	% Access a 634 icones "web-related"
+\RequirePackage[scaled=0.92]{helvet}	% Estableix Helvetica com la font sans-serif
+	\renewcommand{\rmdefault}{ptm}  % Estableix Times com la font de text per defecte
+\RequirePackage{mathrsfs}		% Soporte per a les fonts script en format Ralph Smith
+\RequirePackage[utf8]{inputenc}
+%\RequirePackage[lite,subscriptcorrection,slantedGreek,nofontinfo]{mtpro2}
+
+
+% Codi Font
+\RequirePackage{listings}
+
+% Definició dels colors per als codis
+\definecolor{codebackground}{rgb}{0.97,0.97,0.95}
+\definecolor{codecomment}{rgb}{0.0,0.5,0.0}
+\definecolor{codekeyword}{rgb}{0.0,0.0,0.8}
+\definecolor{codestring}{rgb}{0.627,0.126,0.941}
+\definecolor{codenumber}{rgb}{0.5,0.5,0.5}
+
+% Estil general base per a listings
+\lstset{
+    backgroundcolor=\color{codebackground},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=7pt,
+    numberstyle=\tiny\color{codenumber},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{gray!30},
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    	     {ñ}{{\~n}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    	     {Ñ}{{\~N}}1
+}
+
+% --- Estil per a Python ---
+\lstdefinestyle{PythonStyle}{
+    language=Python,
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    morekeywords={as, assert, break, class, continue, def, del, elif, else,
+    		  except, finally, for, from, global, if, import, in, is, lambda,
+		  nonlocal, not, or, pass, raise, return, try, while, with, yield, True,
+		  False, None}
+}
+
+% --- Estil per a C ---
+\lstdefinestyle{CStyle}{
+    language=C,
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    morekeywords={auto, break, case, char, const, continue, default, do,
+    		  double, else, enum, extern, float, for, goto, if, int, long, register,
+		  return, short, signed, sizeof, static, struct, switch, typedef, union,
+		  unsigned, void, volatile, while}
+}
+
+% --- Estil per a C++ ---
+\lstdefinestyle{CppStyle}{
+    language=C++,
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    morekeywords={alignas, alignof, and, and_eq, asm, atomic_cancel,
+    		  atomic_commit, atomic_noexcept, auto, bitand, bitor, bool, break, case,
+		  catch, char, char8_t, char16_t, char32_t, class, compl, concept, const,
+		  consteval, constexpr, constinit, const_cast, continue, co_await, co_return,
+		  co_yield, decltype, default, delete, do, double, dynamic_cast, else, enum,
+		  explicit, export, extern, false, float, for, friend, goto, if, inline, int,
+		  long, mutable, namespace, new, noexcept, not, not_eq, nullptr, operator,
+	          or, or_eq, private, protected, public, reflexpr, register,
+		  reinterpret_cast, requires, return, short, signed, sizeof, static,
+		  static_assert, static_cast, struct, switch, synchronized, template, this,
+		  thread_local, throw, true, try, typedef, typeid, typename, union, unsigned,
+		  using, virtual, void, volatile, wchar_t, while, xor, xor_eq}
+}
+
+% --- Estil per a Pseudocódi en Espanyol ---
+\lstdefinestyle{PseudocodeStyleEspanyol}{
+    commentstyle=\color{gray!80!black}\itshape,
+    keywordstyle=\color{purple}\bfseries,
+    stringstyle=\color{black},
+    morekeywords={Algoritmo, Funcion, FinFuncion, Inicio, Fin, Leer,
+		  Escribir, Si, Entonces, Sino, FinSi, Segun, Hacer, FinSegun, Mientras,
+		  FinMientras, Repetir, HastaQue, Para, Hasta, Con, Paso, FinPara, Retornar,
+		  Verdadero, Falso, Variables, Entero, Real, Cadena, Booleano},
+    sensitive=false
+}
+
+% --- Estil per a Pseudocódi en Català ---
+\lstdefinestyle{PseudocodeStyleCatala}{
+    commentstyle=\color{gray!80!black}\itshape,
+    keywordstyle=\color{purple}\bfseries,
+    stringstyle=\color{black},
+    morekeywords={Algoritme, Funcio, FinFuncio, Inici, Fin, Llegir,
+		  Escriure, Si, Llavors, Sino, FinSi, Segons, Fer, FinSegons, Mentre,
+		  FinMientres, Repetir, FinsQue, Pera, Fins, Amb, Pas, FinPera, Retornar,
+		  Verdader, Fals, Variables, Enter, Real, Cadena, Boolea},
+    sensitive=false
+}
+
+% Matemàtiques
+\RequirePackage{array}
+\RequirePackage{nicefrac}
+\RequirePackage{units}
+\RequirePackage{nicematrix}
+\RequirePackage{fp}
+\RequirePackage{numprint}
+	\newcommand{\np}{\numprint}
+	\newcommand{\nps}[1]{\small\numprint{#1}}
+
+%
+% Macros 
+%
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\abs}[1]{\left\vert#1\right\vert}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\fact}[1]{#1{!}}%
+\newcommand{\verteq}{\rotatebox{90}{$\,=$}}
+\newcommand{\M}{\ensuremath{\mathbb{M}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}}
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}}
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}
+\newcommand{\N}{\ensuremath{\mathbb{N}}}
+\newcommand{\K}{\ensuremath{\mathbb{K}}}
+\newcommand{\SI}{\ensuremath{\mathbb{S}^1}}
+\newcommand{\T}{\ensuremath{\mathbb{T}}}
+\newcommand{\E}{\ensuremath{\mathbb{E}}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\To}{\longrightarrow}
+\newcommand{\BX}{\mathbf{B}(X)}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Or}{\mathcal{O}}
+\newcommand{\trace}[1]{\tr\left( #1 \right)}
+\newcommand{\argcosh}{\ensuremath{\operatorname{argcosh}}\,}
+\newcommand{\argsinh}{\ensuremath{\operatorname{argsinh}}\,}
+\newcommand{\argtanh}{\ensuremath{\operatorname{argtanh}}\,}
+\newcommand{\argcoth}{\ensuremath{\operatorname{argcoth}}\,}
+\newcommand{\laplace}[2]{\ensuremath{\mathcal{L}\left[#1\right]
+  \left(#2\right)}}
+\newcommand{\invlaplace}[2]{\ensuremath{\mathcal{L}^{-1}\left[#1\right]
+  \left(#2\right)}}
+\renewcommand{\Re}{\mathop{\mathrm{Re}}}
+\renewcommand{\Im}{\mathop{\mathrm{Im}}}
+\newcommand{\tz}{\ensuremath{\mathcal{Z}}}
+\newcommand{\zt}[1]{\ensuremath{\tz\left[#1\right]}}
+\newcommand{\zti}[1]{\ensuremath{\tz^{-1}\left[#1\right]}}
+\newcommand{\rme}{\mathrm{e}}
+\newcommand{\rmi}{\mathrm{i}}
+\newcommand{\rmd}{\mathrm{d}}
+\newcommand{\QED}{\mbox{\hfill \ensuremath{\Box}}}
+\newcommand{\sgn}{\mathop{\rm sign}\nolimits}
+\newcommand{\F}[2]{\ensuremath{\mathscr{F}\!
+                   \left[#1\right]\left(#2\right)}}
+\newcommand{\TL}[3]{\ensuremath{\mathscr{L}\!
+    \left\{#1\left(#2\right)\right\}\left(#3\right)}}
+\newcommand{\IL}[3]{\ensuremath{\mathscr{L}^{-1}
+    \left\{#1\left(#2\right)\right\}\left(#3\right)}}
+\newcommand{\tl}[2]{\ensuremath{\mathscr{L}\!
+    \left\{#1\right\}\left(#2\right)}}
+\newcommand{\il}[2]{\ensuremath{\mathscr{L}^{-1}
+    \left\{#1\right\}\left(#2\right)}}
+
+\DeclareMathOperator*{\maxc}{\text{m\`{a}x}}
+\DeclareMathOperator*{\minc}{\text{m\'{\i}n}}
+\DeclareMathOperator*{\limc}{\text{l\'{\i}m}}
+\DeclareMathOperator{\Hessian}{Hess}
+\DeclareMathOperator{\kernel}{Nuc}
+\DeclareMathOperator{\img}{Im}
+\DeclareMathOperator{\rank}{rang}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spann}{span}
+\DeclareMathOperator{\cond}{Cond}
+\DeclareMathOperator{\spec}{Spec}
+%\DeclareMathOperator{\dim}{dim}
+
+\newcommand{\spanset}[1]{\ensuremath\spann\left\{#1\right\}}
+%\DeclareMathOperator{\span}{\text{span}}
+\newcommand{\condnum}[2]{\ensuremath\cond\limits_{#2}\left(#1\right)}
+\newcommand{\espectre}[1]{\ensuremath\spec\left(#1\right)}
+
+% Més macros
+\RequirePackage[strict]{changepage} 	% Controla si les pàgines són senars o parelles
+\RequirePackage{ragged2e}
+\RequirePackage{tabstackengine}
+
+\RequirePackage{cancel}
+\RequirePackage{comment}
+\RequirePackage{fancybox}
+
+\RequirePackage{booktabs}
+\RequirePackage{footnote}
+\RequirePackage{relsize}
+\RequirePackage{setspace}
+\RequirePackage{enumitem}
+
+%Redifine the environment cases
+\makeatletter
+\renewcommand*\env@cases[1][2.0]{%
+  \let\@ifnextchar\new@ifnextchar
+  \left\lbrace
+  \def\arraystretch{#1}%
+  \array{@{}l@{\quad}l@{}}%
+}
+\makeatother
+
+\newdimen\oldparindent    
+\oldparindent=\parindent  %Keep the original parindent
+

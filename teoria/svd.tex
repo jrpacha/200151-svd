@@ -1,0 +1,1636 @@
+\documentclass[a4paper,twoside,12pt]{exam}
+
+\usepackage{macros}
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\RequirePackage[catalan]{babel}
+	\selectlanguage{catalan} %Select language
+
+\printanswers
+
+\renewcommand{\solutiontitle}%
+{\noindent\textbf{Solució:}\enspace}
+\AtBeginEnvironment{solution}{\setlength{\parindent}{\oldparindent}}
+\footer{}{\thepage}{}
+\unframedsolutions
+
+
+\title{Descomposició en Valors Singulars (SVD)\footnote{
+Nota: Este documento ha sido transcrito y editado en código
+ LaTeX con la asistencia del modelo de IA Gemini (Google, 2026), tomando
+como base los apuntes de la asignatura.}
+}
+
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\section{Descomposició reduïda} 
+\begin{teor}\label{teor:svd-reduida}
+Sigui $A \in M_{m, n}(\R)$, $m\ge n$, la matriu associada a l'aplicació lineal
+$f\colon \R^n \longrightarrow \R^m$. Llavors existeix una
+descomposició:
+\[
+A = U \Sigma V^T,
+\]
+satisfent:
+\begin{enumerate}[label=(\roman*), ref=(\roman*)]
+    \item $U \in M_{m, n}(\R)$ amb columnes ortonormals,
+	    i.e., $U^T U = I_n$. Els vectors columna que formen $U = (u_1
+	    \cdots u_n)$ reben el nom de \emph{vectors singulars per
+	    l'esquerra}.
+    \item $V \in M_{n}(\R)$ és una matriu ortonormal, i.e., $V^{-1} =
+	    V^{\top}$. Els vectors columna que formen $V = (v_1 \cdots
+	    v_n)$ s'anomenen \emph{vectors singulars per la dreta}.  \item
+	    $\Sigma \in M_{n}(\R)$ és una matriu diagonal, $\Sigma =
+	    \text{diag}[\sigma_1, \dots, \sigma_n]$ amb $\sigma_1 \ge \dots
+	    \ge \sigma_n \ge 0$, anomenats \emph{valors singulars} de la
+	    matriu $A$.  El valor $\sigma_1$ es diu \emph{valor singular
+	    principal}. Sigui $r$ ($1\le r\le n$) tal que: $\sigma_1 \ge
+	    \dots \ge \sigma_r > \sigma_{r+1} = \dots = \sigma_n = 0$,
+	    llavors $r = \text{rang} A$.
+\end{enumerate}
+\end{teor}
+
+%\subsection{Demostració del teorema~\ref{teor:svd-reduida}}
+\begin{proof}
+Sigui $S = A^T A \in M_{n}(\R)$. Pel teorema espectral,
+existeix una base ortonormal de $\R^n$ que consisteix en els VEPs
+(vectors propis) de $S$ i, a més, tots els VAPs (valors propis) són reals,
+i.e., $\exists\; v_1, \dots, v_n \in \R^n$ tal que:
+\[
+S v_i = \lambda_i v_i, \quad \langle v_i, v_j \rangle = \delta_{ij} \quad
+\forall i,j = 1,\dots,n.
+\]
+Veurem que $\lambda_i \ge 0$, per a tot $i=1.\dots,n$. En efecte, $S$ és
+semidefinida positiva:
+%ja que $S$ és semidefinida positiva:
+%En efecte, $\forall \xi \in \R^n$:
+\[
+\xi^T S \xi = \langle \xi, S \xi \rangle = \langle \xi, A^T A \xi \rangle =
+\langle A \xi, A \xi \rangle = \|A \xi\|_2^2 \ge 0,
+\]
+per a tot $\xi\in\R^{n}$. Sigui $v_{i}\in\R^{n}$ el VEP associat al VAP
+$\lambda_{i}$, el qual suposem normalitzat, i.e., $\|v_{i}\|_{2} = 1$.
+Llavors,
+\begin{displaymath}
+	\lambda_{i} = \lambda_{i}\left\| v_{i} \right\|_{2}^{2} 
+	= \lambda_{i}\left\langle v_{i}, v_{i}\right\rangle
+	= \left\langle v_{i}, \lambda_{i} v_{i}\right\rangle
+	= \left\langle v_{i}, S v_{i}\right\rangle
+	= \left\langle v_{i}, A^{\top} A v_{i}\right\rangle
+	= \left\langle A v_{i}, A v_{i}\right\rangle
+	= \left\| A v_{i} \right\|_{2}^{2}\ge 0.
+\end{displaymath}
+
+Suposem ara que hem ordenat els VAPs de $S = A^T A$ de major a menor:
+\[
+\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n \ge 0
+\]
+i sigui $r$ ($1 \le r \le n$) tal que: $\lambda_1 \ge \lambda_2 \ge \dots
+\ge
+\lambda_r > \lambda_{r+1} = \dots = \lambda_n = 0$. Definim ara:
+\[
+\sigma_1 = \sqrt{\lambda_1}, \dots, \sigma_n = \sqrt{\lambda_n}
+\]
+de manera que $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$. Introduïm
+també els vectors:
+\begin{equation}
+u_1 = \frac{1}{\sigma_1} A v_1, \dots, u_r = \frac{1}{\sigma_r} A v_r.
+\label{eq:u1...ur}
+\end{equation}
+Aquests vectors són ortonormals $2$-a-$2$ i unitaris. En efecte:
+\begin{align*}
+   \langle u_i, u_j \rangle 
+	&= \frac{1}{\sigma_i \sigma_j} \langle A v_i, A v_j \rangle 
+         = \frac{1}{\sigma_i \sigma_j} \langle v_i, A^T A v_j \rangle 
+         = \frac{1}{\sigma_i \sigma_j} \langle v_i, S v_j \rangle 
+         = \frac{\lambda_j}{\sigma_i \sigma_j} \langle v_i, v_j\rangle\\ 
+	&= \frac{\sigma_j^2}{\sigma_i \sigma_j} \delta_{ij} = \delta_{ij}.
+\end{align*}
+A continuació completem los vectors $\{u_1, \dots, u_r\}$ amb $n-r$
+vectors de $\R^m$ de manera que
+$u_1,\dots,u_{r}$, $u_{r + 1},\dots, u_{n}$,
+sigui un conjunt ortonormal de vectors de $\R^m$ (recordem que
+sempre podem completar els $1\le r\le n$ vectors ortonormals
+$u_{1},\dots,u_{r}$ a una base ortonormal de $\R^{m}$, $m \ge n$, i
+d'aquests $m - r$ vectors de la completació, $u_{r+1},\dots,u_{n},
+u_{n+1},\dots u_{m}$, triar-ne $n-r$).
+Equivalentment, si $F = \mathop{\mathrm{span}}\{u_{1},\dots,u_{r}\}$,
+prenem $n-r$ vectors ortonormals del complement ortogonal de $F$,
+$F^{\perp}$.
+
+Ara, per a aquesta co\lgem ecció de  vectors ortonormals
+$u_{1},\dots,u_{r}, u_{r+1},\dots,u_{n}$, es compleix la relació:
+\begin{equation}
+	\begin{cases} A v_j = \sigma_j u_j, & j = 1, \dots, r,\\ 
+			A v_j = 0, & j = r+1,\dots,n.
+	\end{cases}
+\label{eq:Avj}
+\end{equation}
+La primera línia de~\eqref{eq:Avj} és, de fet, la
+definició~\eqref{eq:u1...ur} dels $u_{j}$, $j = 1,\dots,r$. La segona es
+compleix ja que si $j = r+1,\dots,n$, $v_{j}$ és un VEP de $S = A^{\top} A$
+amb VAP $\lambda_{j} = 0$. En efecte:
+\[
+\| A v_{j} \|_{2}^{2} = \langle A v_j, A v_j \rangle
+= \langle v_j, A^T A v_j \rangle = \langle v_j, S v_j \rangle 
+= \langle v_{j}, \lambda_{j} v_{j} \rangle 
+= \lambda_{j}\langle  v_{j}, v_{j}\rangle = 0\cdot \| v_{j}\|^{2}_{2} = 0,
+\]
+d'on es segueix $A v_{j} = 0$, per a $j = r+1,\dots,n$.
+
+Definint les matrius $V = (v_1 \cdots v_n) \in M_{n}(\R)$
+(matriu $n\times n$ que té per columnes els $n$ vectors ortonormals
+$v_{1},\dots,u_{n}$ de $\R^{n}$), $U = (u_1 \cdots u_n) \in M_{m
+\times n}(\R)$ (matriu $m\times n$ que té per  columnes els $n$
+vectors ortonormals $u_{1},\dots,u_{n}$ de $\R^{m}$) i $\Sigma =
+\text{diag}[\sigma_1, \dots, \sigma_n] \in M_{n}(\R)$, el
+sistema~\eqref{eq:Avj} s'escriu matricialment com:
+\[
+A V = U \Sigma
+\]
+o, equivalentment
+\[
+A = U \Sigma V^T,
+\]
+atès que les columnes de $V$ són ortonormals, amb la qual cosa $V^{-1} V =
+I_{n}$, i que $V$ és una matriu quadrada i, per tant: $V^{-1} =
+V^{\top}$.
+\end{proof}
+%\subsubsection{Observacions}
+\begin{rem} \label{rem:2} Notem que:
+\begin{enumerate}[label=\alph*., ref=\alph*]
+	\item\label{svd:a} Si $r < n$, la descomposició SVD reduïda no és
+		única, ja que tenim llibertat de triar els vectors de
+		completació en el complement ortogonal. La descomposició
+		SVD només és única si $A$ és quadrada i tots els valors
+		singulars són diferents i estrictament positius (en aquest
+		cas, els VEPs són únics llevat del signe). 
+    \item Si $A \in M_{m, n}(\R)$ amb $m < n$, podem prendre
+	    la seva transposada $B = A^T = U' \Sigma' (V')^T$. Llavors:
+	    \[
+	    	A = B^T = V' (\Sigma')^T (U')^T = U \Sigma V^T,
+	    \]
+            i identificant $U = V'$, $\Sigma = (\Sigma')^T$ i $V = U'$.
+
+	    \hspace{\parindent} Alternativament, desenvolupant directament
+	    per al cas $m < n$:
+	    \begin{enumerate}[label=\labelenumi\arabic*,
+		    ref=\labelenumi\arabic*]
+        \item\label{svd:b1} Prenem $S = A^T A \in M_{n}(\R)$.
+        \item\label{svd:b2} Calculem els VAPs $\lambda_1, \dots, \lambda_n$ i definim
+	    		  $\sigma_i = \sqrt{\lambda_i}$. Necessàriament hi haurà VAPs
+	    		  iguals a zero ja que $r = \rank(A) \le m < n$.
+			  Com abans, ordenem els VAPs de $S$ de major a
+			  menor:
+			  $\lambda_{1}\ge\cdots\ge\lambda_{r} >
+			  \lambda_{r+1} = \dots = \lambda_{m} = \lambda_{m+1} =
+			  \dots= \lambda_{n} = 0$. Per tant, també
+        $\sigma_{1}\ge\dots\ge \sigma_{r} > \sigma_{r+1} =\dots
+        = \sigma_{n} = 0$.
+      \item\label{svd:b3} Trobem els VEPs $\{v_1, \dots, v_n\}$ i definim de
+			  la mateixa manera $u_i = \dfrac{1}{\sigma_i} A
+			  v_i$ per a $i = 1,\dots,r$, completant fins a una
+			  base ortonormal de $\R^m$. La matriu de
+			  l'aplicació lineal en aquesta base serà:
+			  \begin{equation}
+					  \renewcommand{\arraystretch}{2}
+					  \scalebox{1.5}{\ensuremath{\Sigma}} 
+					  = \left(\begin{array}{c|c}
+					  \scalebox{1.5}{\ensuremath{\Sigma_{r}}} &
+					  \scalebox{1.5}{\ensuremath{O_{r,n-r}}}\\\hline
+				  	\scalebox{1.5}{\ensuremath{O_{m-r,r}}} &
+				  	\scalebox{1.5}{\ensuremath{O_{m-r,n-r}}}
+			  			\end{array}\right)\in
+			  	M_{m,n}\left(\R\right),
+				\label{eq:Sigma-completa}
+		  	 \end{equation}
+		 on:
+		 \begin{itemize}
+			\item[--] $O_{r, n-r}$, $O_{m-r,r}$, $O_{m-r,n-r}$ són
+			matrius amb totes les components iguals a zero, de
+			dimensions $r\times (n-r)$, $(m-r)\times r$, i
+			$(m-r)\times (n-r)$ respectivament.
+
+			\item[--] $\Sigma_{r}\in M_{r}\left(\R\right)$ és
+				una matriu diagonal, $\Sigma_{r} =
+				\text{diag}[\sigma_1, \dots, \sigma_r]$, amb
+        $\sigma_1 \ge \dots \ge \sigma_r > 0$,
+        $1 \le r = \rank A \le n$.
+        $\sigma_1 \ge \dots \ge \sigma_r >
+        \sigma_{r+1} = \cdots = \sigma_{n} = 0$ són els
+				anomenats \emph{valors singulars} de la
+				matriu $A$. El valor $\sigma_1$ es diu
+        \emph{valor singular principal}. 
+    \end{itemize}
+	  \end{enumerate}
+Notem però que, quan $m < n$, tots dos procediments ---el d'aplicar la
+descomposició SVD reduïda a la matriu transposada, i el procediment directe
+descrit als punts~\ref{svd:b1}, \ref{svd:b2}, i~\ref{svd:b3}---no són
+equivalents. Exercici: comporveu les dimensions de les matrius $U$,
+$\Sigma$ i $V$ que se'n deriven en cada cas.
+
+\end{enumerate}
+\end{rem}
+
+\section{Descomposició completa}
+\begin{teor}\label{teor:svd-completa}
+Sigui $A \in M_{m, n}(\R)$ la matriu associada a l'aplicació lineal
+$f\colon \R^n \longrightarrow \R^m$. Llavors existeix una
+descomposició:
+\[
+A = U \Sigma V^T,
+\]
+%amb $U \in M_{m}(\R)$ ortogonal ($U^T U = I_m$), $V \in M_{n}(\R)$
+%ortogonal ($V^T V = I_n$), i $\Sigma \in M_{m, n}(\R)$ de la forma:
+%\[
+%    \Sigma = \begin{pmatrix} 
+%         \Sigma_r & 0 \\ 0 & 0 \end{pmatrix} \quad
+%    \text{amb} \quad \Sigma_r = \text{diag}(\sigma_1, \dots, \sigma_r)
+%\]
+%on $\sigma_1 \ge \dots \ge \sigma_r > 0$ i $r = \rank (A)$.
+satisfent:
+
+\begin{enumerate}[label=(\roman*), ref=(\roman*)]
+	\item $U\in M_{m}(\R)$ matriu ortonormal, i.e., $U^{-1} = U^{\top}$.
+	    Els vectors columna que formen $U = \left(u_1 \cdots u_m\right)$ 
+	    reben el nom de \emph{vectors singulars per l'esquerra}.
+    \item $V \in M_{n}(\R)$ matriu ortonormal, i.e.,
+	    $V^{-1} = V^{T}$. Els vectors columna que formen 
+	    $V = (v_1 \cdots v_n)$ 
+	    s'anomenen \emph{vectors singulars per la dreta}.
+    \item $\Sigma \in M_{m,n}(\R)$ és una matriu de la
+      forma~\eqref{eq:Sigma-completa}, on
+      $\Sigma_{r} = \text{diag}[\sigma_1, \dots, \sigma_r]$, amb $\sigma_1
+      \ge \dots \ge \sigma_r > 0$, $1 \le r = \rank A \le n$.  $\sigma_1
+      \ge \dots \ge \sigma_r > \sigma_{r+1} = \cdots = \sigma_{n} = 0$ són
+      els anomenats \emph{valors singulars} de la matriu $A$. El valor
+      $\sigma_1$ es diu \emph{valor singular principal}. 
+%	 on: 
+%	 \begin{itemize}
+%		\item[--] $O_{r, n-r}$, $O_{m-r,r}$, $O_{m-r,n-r}$ són
+%			matrius amb totes les components iguals a zero, de
+%			dimensions $r\times (n-r)$, $(m-r)\times r$, i
+%			$(m-r)\times (n-r)$ respectivament.
+%
+%		\item[--] $\Sigma_{r}\in M_{r}\left(\R\right)$ matriu
+%			diagonal, $\Sigma_{r} = \text{diag}[\sigma_1,
+%			\dots, \sigma_n]$ amb $\sigma_1 \ge \dots \ge
+%			\sigma_n \ge 0$, anomenats \emph{valors singulars}
+%			de la matriu $A$. El valor $\sigma_1$ es diu valor
+%			principal. Si $\sigma_1 \ge \dots \ge \sigma_r >
+%			\sigma_{r+1} = \dots = \sigma_n = 0$, aleshores, $r =
+%			\rank (A)$. 
+%	\end{itemize}
+%
+\end{enumerate}
+\end{teor}
+\begin{proof}
+Es procedeix igual que a la demostració del teorema~\ref{teor:svd-reduida},
+però ara el sistema de $r$ vectors ortonormals~\eqref{eq:u1...ur} s'amplia
+amb $m-r$ vectors, $u_{r+1},\dots,u_{m}\in\R^{m}$, de manera que
+%\[
+	$\left\{u_{1},\dots,u_{r}, u_{r+1},\dots,
+		u_{m}\right\}$
+%\]
+sigui una base ortonormal de $\R^{m}$ o, equivalentment, si $F =
+\mathop{\mathrm{span}}\left\{u_{1},\dots,u_{r}\right\}$, s'agafa una base
+ortonormal de $F^{\perp}$, $\left\{u_{r+1},\dots,u_{m}\right\}$, i llavors
+les columnes de la matriu $U$ són
+els vectors de la base ortonormal $\left\{u_{1},\dots,u_{r},
+u_{r+1},\dots,u_{m}\right\}$ de $\R^{m}$.
+\end{proof}
+%
+\begin{rem} Així doncs, la diferència entre la descomposició SVD reduïda i
+	la completa és que en la completa els vectors de la matriu $U$
+	s'amplien completament fins a formar una base ortonormal de l'espai
+	d'arribada, $\R^m$, fent que la matriu $\Sigma$ passi a tenir
+	dimensions $m, n$ afegint files de zeros.
+\end{rem}
+%
+\begin{rem}
+	Si $A$ és la matriu de l'aplicació lineal
+	$f\colon\R^{n}\longrightarrow\R^{m}$ en les bases canòniques
+	$\left\{e_{1},\dots,e_{n}\right\}$, i
+	$\left\{\mathtt{e}_{1},\dots,\mathtt{e}_{m}\right\}$ de $\R^{n}$ i
+	$\R^{m}$ respectivament, i si $X\in M_{n,1}\left(\R\right)$ i $Y\in
+	M_{m,1}\left(\R\right)$ són les matrius amb les components $X^{i}$,
+	$i = 1,\dots,n$ i $Y^{j}$, $j = 1,\dots,m$, de $x\in\R^{n}$ i $y =
+	f(x)\in\R^{m}$ respectivament en aquestas bases, i.e., si
+	\[
+		x = \sum\limits_{i = 1}^{n} X^{i} e_{i},\qquad
+		y = \sum\limits_{j = 1}^{m} Y^{j} \mathtt{e}_{j},
+	\] 
+	llavors $Y = A X$. Siguin $V =
+	\left(v_{1}\cdots v_{n}\right)\in M_{n}\left(\R\right)$ i $U = \left(u_{1}\cdots
+	u_{m}\right)\in M_{m}\left(\R\right)$ les matrius que tenen per columnes les bases
+	$\left\{v_{1},\dots,v_{n}\right\}$, i
+	$\left\{u_{1},\dots,u_{m}\right\}$ de $\R^{n}$ i $\R^{m}$
+	respectivament; i.~e.,
+	\[
+		v_{i} = \sum_{k = 1}^{n} V^{k}_{\;\;i} e_{k},\quad i =
+		1,\dots, n;\qquad
+		u_{j} = \sum_{\ell = 1}^{m} U^{\ell}_{\;j}
+		\mathtt{e}_{\ell},\quad j = 1,\dots,m.
+	\]
+	Aleshores $X' = V^{-1} X \in M_{n,1}\left(\R\right)$ i
+	$Y' = U^{-1} Y\in M_{m,1}\left(\R\right)$ són les matrius amb les
+	components de $x\in\R^{n}$ i $y = f(x)\in\R^{m}$ en les bases
+	$\left\{v_{1},\dots,v_{n}\right\}$ i
+	$\left\{u_{1},\dots,u_{m}\right\}$ de $\R^{n}$ i $\R^{m}$
+	respectivament. Llavors
+	\[
+		Y' = U^{-1} Y = U^{-1} A X = U^{-1} A V X' 
+		= \Sigma X',
+	\]
+	on hem definit
+	\begin{equation}
+		\Sigma = U^{-1} A V.
+		\label{eq:canvi-de-base-1}
+	\end{equation}
+	D'altra banda si, com és el cas en el
+	teorema~\ref{teor:svd-completa}, les matrius $V$ i $U$ són
+	ortonormals, $V^{-1} = V^{\top}$, $U^{-1} = U^{\top}$, 
+ 	i~\eqref{eq:canvi-de-base-1} és equivalent a 
+	\[
+		A = U \Sigma V^{\top}.
+	\]
+	D'on es dedueix que $\Sigma$ és la matriu de l'aplicació lineal
+	$f\colon \R^{n}\longrightarrow\R^{m}$ en les bases de $\R^{n}$ i
+	$\R^{m}$ donades per les columnes de les matrius ortonormals $V$ i
+	$U$ respectivament.
+\end{rem}
+
+%\subsection{Interpretació Geomètrica}
+\begin{rem}[Interpretació geomètrica]\label{rem:interpretacio-geometrica}
+Considerem l'esfera unitària en l'espai $\R^n$:
+\[
+    \mathcal{S}^{n-1} = \{ x = x_1 v_1 + \dots + x_n v_n \in \R^n 
+    \mid x_1^2 + \dots + x_n^2 = 1 \}
+\]
+Si apliquem $f(x)$ per a qualsevol vector de l'esfera, obtenim:
+\[
+    f(x) = x_1 f(v_1) + \dots + x_n f(v_n) 
+    = \sigma_1 x_1 u_1 + \dots + \sigma_r x_r u_r 
+    = y_1 u_1 + \dots + y_r u_r.
+\]
+Definint les noves coordenades com $y_i = \sigma_i x_i$, tenim $x_i =
+\dfrac{y_i}{\sigma_i}$, $i = 1,\dots,r$, i sabent que $\sum\limits_{i =
+1}^{n} x_i^2 = 1$, s'obté la relació:
+\[
+\frac{y_1^2}{\sigma_1^2} + \frac{y_2^2}{\sigma_2^2} 
+	+ \dots + \frac{y_r^2}{\sigma_r^2} = 1.
+\]
+Això significa que l'aplicació lineal transforma l'esfera unitària
+$\mathcal{S}^{n-1}$ en un \emph{el·lipsoide} on els $r$ primers vectors
+singulars per l'esquerra, $u_{1},\dots, u_{r}$, i els valors singulars
+$\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ representen les
+direccions i les longituds dels seus semieixos respectivament.
+\end{rem}
+
+\begin{rem}
+	Els teoremes~\ref{teor:svd-reduida} i~\ref{teor:svd-completa} es
+	satisfan també per a matrius complexes, canviant \emph{transposada} per
+	\emph{hermítica} (transposada conjugada complexa) de manera que,
+	si $A\in M_{m,n}\left(\C\right)$, $m\ge n$, $A = U\Sigma V^{\ast}$,
+	amb $U\in M_{m,n}\left(\C\right)$, $U^{\ast} U = I_{n}$; $V\in
+	M_{n}\left(\C\right)$, $V^{-1} = V^{\ast}$; $\Sigma = \diag
+	[\sigma_{1},\dots,\sigma_{n}]\in
+	M_{n}\left(\R\right)$\footnote{Els valors singulars $\sigma_{i}$,
+		$i = 1,\dots,n$ són les arrels quadrades positives dels
+		VAPs de $A^{\ast}A$, que és una matriu semidefinida
+		positiva i hermítica; per tant són reals i no negatius,
+		i.e., $\lambda_{i}\ge 0$, $i = 1,\dots,n$.} 
+	---per a la descomposició reduïda---o bé: $U\in M_{m}\left(\C\right)$,
+	$V\in M_{n}\left(\C\right)$;
+	\begin{displaymath}
+		\renewcommand{\arraystretch}{1,5}
+		\Sigma = 
+		\left(%
+		\begin{array}{c|c}
+			\Sigma_{r} & O_{r,n-r}\\ \hline
+			O_{m-r,r} & O_{m-r,n-r}
+			\end{array}
+		\right)\in M_{m,n}\left(\R\right), 
+	\end{displaymath}
+	amb $\Sigma_{r} = \diag[\sigma_{1},\dots,\sigma_{r}]\in
+	M_{r}\left(\R\right)$, $1\le r\le n$ ($r = \rank A$), tal que:
+	$\sigma_{1}\ge\cdots \ge\sigma_{r} > \sigma_{r+1} = \cdots =
+	\sigma_{n} = 0$ ---per a la descomposició completa.
+\end{rem}
+
+\begin{prop}[\cite{Demmel1997}, capítol 3]
+	\label{prop-1}
+	Sigui $A = U\Sigma V^{\top}$ la descomposició SVD de la matriu
+	$A\in M_{m,n}\left(\R\right)$, amb $m\ge n$. Aleshores:
+	\begin{enumerate}[label=(\roman*), ref=(\roman*)]
+		\item\label{prop-1-1} Sigui $r\in\N$, $1\le r\le n$, tal que
+			$\sigma_{1}\ge\cdots\ge\sigma_{r} > \sigma_{r+1} =
+			\cdots = \sigma_{n} = 0$. Llavors, $\rank A = r$, i
+			\begin{displaymath}
+				\kernel A = 
+				\spanset{ v_{r+1},\dots,v_{n} },
+				\qquad\quad
+				\img A = \spanset{ u_{1},\dots,u_{r} }.
+			\end{displaymath}
+		\item\label{prop-1-2} Si $A\in M_{n}\left(\R\right)$ és simètrica
+			i, per tant, existeix
+			\begin{enumerate}[label = (\alph*), ref =
+				(\alph*)]
+				\item $r\in\N$, $1\le r \le n$, 
+				\item una base ortonormal de 
+					$\left\{ u_{1},\dots,u_{n}
+					\right\}$ de $\R^{n}$, i.e.: $\R^{n} =
+					\spanset{u_{1},\dots,u_{n}}$ amb
+					\[
+						\langle u_{i}, u_{j}\rangle =
+						u^{\top}_{i} u_{j} =
+						\delta_{i,j},\ \
+						i,j = 1,\dots,n; 
+					\]
+			\end{enumerate}
+			tal que
+			\[
+					A = U D U^{\top},
+			\]
+			essent:
+			\begin{enumerate}[label = (\alph*), ref =
+				(\alph*), start = 3]
+				\item $D = \diag[\lambda_{1},\dots,\lambda_{n}]\in
+					M_{n}\left(\R\right)$, amb
+					$|\lambda_{1}|
+					\ge
+					|\lambda_{2}|\ge\cdots\ge|\lambda_{r}|
+					> |\lambda_{r+1}| = \cdots =
+					|\lambda_{n}| = 0$,
+				\item $U =  \left(u_{1}\cdots
+					u_{n}\right)\in
+					M_{n}\left(\R\right)$, $U^{-1} =
+					U^{\top}$, la matriu que
+					té per columnes els vectors
+					$u_{1},\dots,u_{n}$. 
+			\end{enumerate}
+			Aleshores una SVD d'$A$ és $A = U\Sigma V^{\top}$,
+			amb $\sigma_{i} = \left|\lambda_{i}\right|$ i
+			$v_{i} = \sgn\left(\lambda_{l}\right) u_{i}$, $i =
+			1,\dots,n$, on $\sgn$ és la funció ``signe'', amb
+			$\sgn (0) = 1$.
+		\item\label{prop-1-3}  Els VAPs de la matriu simètrica $S = A^{\top} A\in
+			M_{n}\left(\R\right)$ són $\nu_{1} =
+			\sigma^{2}_{1}\ge \cdots\ge \nu_{r} =
+			\sigma^{2}_{r} > \nu_{r+1} = \cdots = \nu_{n} = 0$,
+			amb $1\le r\le n$ ($r = \rank A$), mentre que els
+			vectors singulars per la dreta, $v_{1},\dots,v_{n}$
+			formen una base ortonormal de VEPs corrsponent als
+			VAPs $\nu_{1},\dots,\nu_{n}$.
+		\item\label{prop-1-4} Els VAPs de la matriu simètrica $G = A A^{\top}\in
+			M_{m}\left(\R\right)$ són $\mu_{1} = \sigma_{1}^{2}
+			\ge\cdots\ge \mu_{r} = \sigma^{2}_{r} > \mu_{r+1} =
+			\cdots = \mu_{m} = 0$, amb $1\le r\le n\le m$ ($r =
+			\rank A$), mentre que els vectors singulars per
+			l'esquerra, $u_{1},\dots,u_{m}$ formen una base
+			ortonormal de VEPs corresponents als VAPs
+			$\mu_{1},\dots,\mu_{m}$.
+		\item\label{prop-1-5} Sigui $A\in M_{n}\left(\R\right)$ una matriu quadrada
+			i $A = U\Sigma V^{\top}$ la seva SVD amb $\Sigma =
+			\diag[\sigma_{1},\dots,\sigma_{n}]$, la matriu
+			diagonal amb els valors singulars de $A$, $U =
+			\left(u_{1}\cdots u_{n}\right)$ i $V =
+			\left(v_{1}\cdots v_{n}\right)$ les matrius que
+			tenen per columnes els vectors singualars, per
+			l'esquerra i per la dreta respectivament, de $A$.
+			Considereu la matriu per blocs,
+			\begin{displaymath}
+				H = \begin{pmatrix}
+					O & A^{\top}\\
+					A & 0
+				\end{pmatrix}.
+			\end{displaymath}
+			Aleshores, els VAPs de $H$ són
+			$\left\{\pm\sigma_{1},\dots,\pm\sigma_{n}\right\}$,
+			mentre que els VEPs unitaris corresponents són,
+			\begin{displaymath}
+				w_{i} = \frac{\sqrt{2}}{2}
+				\begin{pmatrix}
+					\phantom{\pm} v_{i}\\
+					\pm u_{i}
+				\end{pmatrix}.
+			\end{displaymath}
+		\item\label{prop-1-6} Si $A$ té rang màxim, i.e., $\rank A = n$. Sigui $A =
+			U\Sigma V^{\top}$ la descomposició SVD reduïda de
+			$A$; llavors
+			\begin{displaymath}
+				\minc\limits_{x\in\R^{n}}\left\| A x -
+				b\right\|_{2} = \left\|A\mathring{x} -
+				b\right\|_{2},
+			\end{displaymath}
+			amb $\mathring{x} = V\Sigma^{-1}U^{\top} b$. Per
+			tant, dóna la solució del problema de mínims
+			quadrats.
+		\item\label{prop-1-7} La norma euclídea de la matriu $A$ és $\| A\|_{2} =
+			\sigma_{1}$. Si $A\in M_{n}\left(\R\right)$ és no
+			singular, $\left\| A^{-1} \right\|_{2} = 1 /
+			\sigma_{n}$, i el nombre de condició $\mu_{2}\left(
+			A \right) = \condnum{A}{2} = \left\| A \right\|_{2}
+			\left\| A^{-1} \right\|_{2} = \sigma_{1} /
+			\sigma_{n}$.
+		\item\label{prop-1-8} Sigui $\mathcal{S}^{n-1} = \left\{x\in\R^{n}: \| x \|_{2} =
+			1\right\}$ l'esfera unitària en l'espai $\R^{n}$, i
+			$A\left( \mathcal{S}^{n-1} \right) = \left\{ Ax: x\in
+			\mathcal{S}^{n-1}\right\}$ la seva imatge per la matriu $A$.
+			Aleshores, $A\left( \mathcal{S}^{n - 1} \right)$ és un 
+			e\lgem ipsoide amb centre l'origen de $\R^{m}$ i
+			eixos pricipals $\sigma_{i} u_{i}$, $i = 1,\dots,
+			r$ (vegeu remarca~\ref{rem:interpretacio-geometrica}).
+	\end{enumerate}
+\end{prop}
+\begin{proof}
+	Cadascuna de les afirmacions~\ref{prop-1-1}, \ref{prop-1-2},
+	\ref{prop-1-3}, \ref{prop-1-4}, \ref{prop-1-5}, \ref{prop-1-6},
+	\ref{prop-1-7}, i~\ref{prop-1-8} es segueix directament dels
+	teoremes~\ref{teor:svd-reduida} i~\ref{teor:svd-completa}, així que
+	deixarem la demostració de la proposició~\ref{prop-1} com exercici.
+\end{proof}
+
+\begin{prop}[\cite{Demmel1997}, capítol 3] Considereu la descomposició SVD
+	\label{prop-2}
+reduïda de la matriu $A\in M_{m,n}\left( \R \right)$, $A = U\Sigma
+V^{\top}$, on $\Sigma = \diag[\sigma_{1},\dots,\sigma_{n}]$ és la matriu
+diagonal amb els valors singulars de la matriu $A$, $\sigma_{1}\ge\cdots\ge\sigma_{r} >
+\sigma_{r+1} = \cdots = \sigma_{n} = 0$, $1\le r\le n$ ($r = \rank A$), $U =
+\left(u_{1}\cdots u_{n}\right)\in M_{m,n}\left(\R\right)$ és la matriu que
+té per columnes els vectors singulars per l'esquerra, $u_{1}, \dots,
+u_{n}$, de la matriu $A$, i $V
+= \left( v_{1} \cdots v_{n} \right)\in M_{n}\left(\R\right)$ és la matriu
+que té per columnes els vectors singulars per la dreta,
+$v_{1},\dots,v_{n}$,
+de la matriu $A$. Llavors, la descomposició SVD de la matriu $A$ es pot escriure, de
+manera equivalent, com
+\begin{displaymath}
+	A = U \Sigma V^{\top} = \sum\limits_{i = 1}^{n} \sigma_{i} u_{i}
+	v^{\top}_{i}.
+\end{displaymath}
+Aleshores, si $k\in\N$, $1\le k\le r\le n$,
+\begin{displaymath}
+	A_{k} = \sum\limits_{i = 1}^{k} \sigma_{i} u_{i} v^{\top}_{i}
+		= U \Sigma_{k} V^{\top},
+\end{displaymath}
+amb $\Sigma = \diag[\sigma_{1},\dots,\sigma_{k},0,\dots,0]\in
+M_{n}\left(\R\right)$, és la matriu de rang $k$ que millor aproxima $A$ en
+norma euclídea, i.e., Si $B\in M_{m,n}\left(\R\right)$, $\rank B = k < n$,
+Llavors:
+\begin{displaymath}
+	\left\| A - B\right\|_{2} \ge \| A - A_{k}\|_{2}.
+\end{displaymath}
+A més $\left\| A - A_{k}\right\|_{2} = \sigma_{k+1}$.
+\end{prop}
+
+\begin{proof}
+	Es comporva d'immediat que $\left\| A - A_{k} \right\|_{2} =
+	\sigma_{k+1}$. En efecte, ja que $A - A_{k} = U\left(\Sigma -
+	\Sigma_{k}\right) V^{\top}$, i aleshores
+	\begin{displaymath}
+		\left(A - A_{k}\right)^{\top}
+		\left(A - A_{k}\right) 
+		= V \left(\Sigma - \Sigma_{k}\right)^{\top} U^{\top} 
+		U \left(\Sigma - \Sigma_{k}\right) V^{\top} =
+		V\left(\Sigma - \Sigma_{k}\right)^{\top}
+		\left(\Sigma - \Sigma_{k}\right) V^{\top},
+	\end{displaymath}
+	i, com que $V$ és una matriu ortonormal ($V^{-1} = V^{\top}$), i
+	les columnes de la matriu $U$ són ortonormals ($U^{\top} U =
+	I_{n}$), resulta
+	\begin{align*}
+		\left\| A - A_{k} \right\|_{2}^{2} 
+		&= \left\| U \left(\Sigma - \Sigma_{k}\right) V^{\top}\right\|_{2}^{2} 
+		 = \rho\left(V\left(\Sigma - \Sigma_{k}\right)^{\top} U^{\top}
+		   U\left(\Sigma - \Sigma_{k}\right) V^{\top}\right)\\
+	        &= \rho\left(V\left(\Sigma - 
+    			      \Sigma_{k}\right)^{\top}
+				\left(\Sigma - \Sigma_{k}\right)
+				V^{\top}\right)
+	   	= \rho\left(\left(\Sigma - \Sigma_{k}\right)^{\top}
+		       \left(\Sigma - \Sigma_{k}\right)
+				\right) = 
+		\sigma^{2}_{k + 1},
+	\end{align*}
+	on, si $Q\in M_{n}\left(\C\right)$, $\rho\left(Q\right)$ denota el
+	radi espectral de la matriu $Q$, el qual es defineix com el mòdul
+	del VAP de mòdul màxim de la matriu $Q$, i.e.,
+	\begin{displaymath}
+		\rho\left( Q \right) =
+			\maxc\limits_{\lambda\in\espectre{Q}}\left|\lambda\right|. 
+	\end{displaymath}
+	Suposem, a continuació, que $B\in M_{m,n}\left( \R \right)$, amb
+	$\rank B = k < n$. Per tant, $\dim\kernel B = n - k$ i considerem el
+	subespai $F = \spanset{ v_{1}, \dots, v_{k}, v_{k+1} }$; com que
+	$\dim\kernel B + \dim F = (n-k) + (k + 1) = n + 1 > n$ és clar que
+	$\kernel B\cap F\neq\emptyset$. Sigui $\xi\in \kernel B\cap F$,
+	$\|\xi\|_{2} = 1$. Tenim llavors,
+	\begin{align*}
+		\left\| A - B\right\|^{2}_{2} 
+	&\ge \left\| \left(A - B\right)\xi\right\|^{2}_{2} 
+	= \left\|A\xi\right\|_{2} 
+	= \left\| \right(A - A_{k+1}\left)\xi 
+		+ A_{k+1}\xi\right\|^{2}_{2}\\
+	&= \left\| A_{k+1}\xi\right\|_{2}^{2} 
+	= \left\|\sigma_{k+1} V^{\top}\xi\right\|
+	\ge \sigma_{k+1}^{2}\left\| V^{\top} \xi\right\|^{2}_{2}
+	= \sigma^{2}_{k+1}\left\|\xi\right\|^{2}_{2} = \sigma^{2}_{k+1}
+	= \left\| A - A_{k}\right\|^{2}_{2}.
+	\end{align*}
+	i això completa la demostració de la proposició~\ref{prop-2}.
+\end{proof}
+
+%
+% Exemples
+%
+\section{Exemples} 
+
+\begin{questions}
+	\question (Problema 10). Sigui la matriu $A = \begin{pmatrix} 4 & 3
+	    \\ 8 & 6 \end{pmatrix}$.
+
+	  \begin{parts}
+	    \part Calculeu la SVD de la matriu $A$,
+	    \part Comproveu que les columnes de $V$ i $U$ són els VEPs de
+	    VAPs $\left\{\sigma^{2}_{1}, \sigma^{2}_{2}\right\}$ de les
+	    matrius $A^{\top} A$ i $A A^{\top}$ respectivament.
+	  \end{parts}
+	  \begin{solution}
+	  \begin{parts}
+		  \item $S = A^{\top} A = 
+			  \begin{pmatrix}
+			     4 & 8\\
+			     3 & 6
+	         	  \end{pmatrix}
+			  \begin{pmatrix}
+			     4 & 3\\
+			     8 & 6
+			  \end{pmatrix} = 
+			  \begin{pmatrix}
+			     80 & 60\\
+			     60 & 45
+			  \end{pmatrix}$. Els seus VAPs són les arrels del
+			  polinomi caracetrístic
+			  \[
+			    p_{S}\left(\lambda\right) 
+			    = \det(S - \lambda I_{2}) 
+			    =  \lambda^{2} - 125\lambda 
+			    = \lambda (\lambda - 125), 
+			  \]
+			  i.e., $\lambda_{1} = 125 > \lambda_{2} = 0$, i
+			  els valors singulars són doncs: $\sigma_{1} =
+			  \sqrt{\lambda_{1}} = 5\sqrt{5} > \sigma_{2} =
+			  \sqrt{\lambda_{2}} = 0$. Els VEPs de $S$ vénen
+			  donats per 
+			  \begin{align}
+				  v_{1}\in \kernel\left(S - \sigma^{2}_{1} I_{2}
+					  \right) &= 
+					  \kernel\left(A^{\top}A - 125\cdot I_{2}\right) =
+					  \kernel
+					  \begin{pmatrix}
+						  -45 & \phantom{-}60\\
+						  \phantom{-}60 & -80
+					  \end{pmatrix}
+					  = \spanset{%
+					  \frac{1}{5}\left(4,3\right)^{\top}%
+				  	  },
+					  \label{eq:S-sigma-1-I}
+			  \end{align} 
+			  i podem agafar: $v_{1}^{\top} =
+			  \dfrac{1}{5}\left(4, 3\right)$.
+			  \begin{align}
+				  v_{2}\in \kernel\left(S - \sigma^{2}_{2} I_{2}
+					  \right) &= 
+					  \kernel\left(A^{\top}A - 0\cdot I_{2}\right) =
+					  \kernel
+					  \begin{pmatrix}
+						  80 & 60\\
+						  60 & 45
+					  \end{pmatrix}
+					  = \mathop{\mathrm{span}}
+					  \left\{\frac{1}{5}\left(3,-4\right)^{\top}\right\},
+					  \label{eq:S-sigma-2-I}
+			  \end{align}
+			  i podem agafar: $v_{2}^{\top} =
+			  \dfrac{1}{5}\left(3, -4\right).$ La matriu $V$
+			  resulta: 
+			  \[
+				  V = \dfrac{1}{5}
+				  \begin{pmatrix} 
+					  4 & \phantom{-}3\\
+				  	  3 & -4
+				  \end{pmatrix}.
+			  \]
+			  Busquem ara els vectors $u_{1}$ i $u_{2}$. En
+			  aquest cas, $r = \rank A = 1$; per tant el 
+			  vector $u_{1}$ ve donat directament de la
+			  definició~\eqref{eq:u1...ur}, i.e.,
+			  \[
+				  u_{1} = \frac{1}{\sigma_{1}} A v_{1} =
+				  \frac{1/5}{5\sqrt{5}}
+				  \begin{pmatrix}
+					  4 & 3\\
+					  8 & 6 
+				  \end{pmatrix}
+				  \begin{pmatrix}
+					  4\\
+					  3
+				  \end{pmatrix}
+				  = \frac{1}{25\sqrt{5}}
+				  \begin{pmatrix}
+					  25\\
+					  50
+				  \end{pmatrix} 
+				  = \frac{\sqrt{5}}{5}\begin{pmatrix}
+						  1\\
+						  2
+					  \end{pmatrix}.
+			  \]
+			  A continuació obtenim $u_{2}$ completant $u_{1}$ a una base
+			  ortonormal de $\R^{2}$. Agafem $u_{2}^{\top} =
+			  \dfrac{\sqrt{5}}{5}\left(2, -1\right)$.
+			  D'aquesta manera la matriu $U$ resulta:
+			  \[
+			      U =  \dfrac{\sqrt{5}}{5}
+			      \begin{pmatrix} 
+				      1 & \phantom{-}2\\ 
+			      	      2 & -1
+			      \end{pmatrix}.
+			  \]
+			  La descomposició SVD trobada de la matriu $A$ és,
+			  $A = U\Sigma V^{\top}$, amb
+			  \[
+				  U = \dfrac{\sqrt{5}}{5}
+			      \begin{pmatrix} 
+				      1 & \phantom{-}2\\ 
+			      	      2 & -1
+			      \end{pmatrix},\ \
+			      \Sigma = \begin{pmatrix}
+				      5\sqrt{5} &  \\
+				                & 0
+			      \end{pmatrix},\ \
+			  	 V = \dfrac{1}{5}
+				  \begin{pmatrix} 
+					  4 & \phantom{-}3\\
+				  	  3 & -4
+				  \end{pmatrix}.
+			  \]
+			  En efecte,
+			  \begin{align*}
+				  U\Sigma V^{\top} &=
+				  \dfrac{\sqrt{5}}{5}\cdot\frac{1}{5}
+			      \begin{pmatrix} 
+				      1 & \phantom{-}2\\ 
+			      	      2 & -1
+			      \end{pmatrix}
+			      \begin{pmatrix}
+				      5\sqrt{5} &  \\
+						& 0
+			      \end{pmatrix}
+			      \begin{pmatrix} 
+				      4 &  \phantom{-}3\\
+				      3 & -4
+				  \end{pmatrix} = 
+		              \dfrac{\sqrt{5}}{25}
+			      \begin{pmatrix} 
+				      1 & \phantom{-}2\\ 
+			      	      2 & -1
+			      \end{pmatrix}
+			      \begin{pmatrix}
+				      20\sqrt{5} &  15\sqrt{5}\\
+				      0 & 0
+			      \end{pmatrix}\\[5pt]
+				   &= \frac{\sqrt{5}}{25}
+				\begin{pmatrix}
+				   20\sqrt{5} & 15\sqrt{5}\\
+				   40\sqrt{5} & 30\sqrt{5}
+			  	 \end{pmatrix}
+				= \begin{pmatrix}
+				     20 / 5 & 15 / 5\\
+				     40 / 5 & 30 / 5
+			     \end{pmatrix}
+			     = \begin{pmatrix}
+				     4 & 3\\
+				     8 & 6
+			     \end{pmatrix} = A.
+			  \end{align*}
+			  \part És clar que $\left(A^{\top} A -
+			  \sigma^{2}_{i} I_{2}\right) v_{i} = 0$, $i = 1,2$,
+			  donat que $v_{i}\in\kernel
+			  \left(A^{\top} A - \sigma^{2}_{1} I_{2}\right)$, $i =
+			  1, 2$ (equacions~\eqref{eq:S-sigma-1-I} 
+			  i~\eqref{eq:S-sigma-2-I}). D'altra banda,
+			  $\sigma_{1} = 5\sqrt{5}\ge \sigma_{2} = 0$, i
+			  llavors
+			  \begin{align*}
+				  \left(A A^{\top} - \sigma^{2}_{1}
+				  I_{2}\right) u_{1} &=
+					  \frac{\sqrt{5}}{5}
+				  \left(\begin{pmatrix}
+						  4 & 3\\
+						  8 & 6
+					  \end{pmatrix}
+					\begin{pmatrix}
+						  4 & 8\\
+						  3 & 6 
+					  \end{pmatrix} - 125\cdot
+					  \begin{pmatrix}
+						1 & 0\\
+						0 & 1
+					\end{pmatrix}\right)
+					\begin{pmatrix}
+						1\\
+						2
+					\end{pmatrix}\\[5pt]
+						     &=
+						\frac{\sqrt{5}}{5}
+					\left(
+						\begin{pmatrix}
+							25 & 50\\
+							50 & 100
+						\end{pmatrix} -
+						\begin{pmatrix}
+							125 & 0\\
+							0 & 125
+						\end{pmatrix}
+						\right)
+					  \begin{pmatrix}
+						  1\\
+						  2 
+					  \end{pmatrix} =
+					  \frac{\sqrt{5}}{5}
+					  \begin{pmatrix}
+						  -100 & \phantom{-}50\\
+						  \phantom{-}50 & -25
+					  \end{pmatrix}
+					  \begin{pmatrix}
+						  1 \\
+						  2
+					  \end{pmatrix} =
+					  \begin{pmatrix}
+						  0\\
+						  0 
+					  \end{pmatrix},\\[5pt]
+				  \left(A A^{\top} - \sigma^{2}_{2} I_{2}\right) u_{2} &= 
+			  		\frac{\sqrt{5}}{2}
+					  \left(\begin{pmatrix}
+						  4 & 3\\
+						  8 & 6
+					  \end{pmatrix}
+					\begin{pmatrix}
+						  4 & 8\\
+						  3 & 6 
+					  \end{pmatrix} - 0\cdot
+					  \begin{pmatrix}
+						1 & 0\\
+						0 & 1
+  			                \end{pmatrix}\right)
+					\begin{pmatrix}
+						\phantom{-}2\\
+					        -1	
+					\end{pmatrix}\\[5pt]
+		       &= \frac{\sqrt{5}}{5}
+		       \begin{pmatrix}
+			4 & 3\\
+			8 & 6
+			\end{pmatrix}
+			\begin{pmatrix}
+				4 & 8\\
+				3 & 6
+			\end{pmatrix}
+			\begin{pmatrix}
+				\phantom{-}2\\
+				-1
+			\end{pmatrix}
+			= \frac{\sqrt{5}}{5}\begin{pmatrix}
+				25 & \phantom{1}50\\
+				50 & 100
+			\end{pmatrix}
+			\begin{pmatrix}
+				\phantom{-}2\\
+				-1	
+			\end{pmatrix}
+			= 
+			\begin{pmatrix}
+				0\\
+				0
+			\end{pmatrix}.
+		  \end{align*}
+	  \end{parts}
+  \end{solution}
+\question (Problema 11). Sigui la matriu 
+		$A = \begin{pmatrix}
+			1 & 2\\
+			2 & 2\\
+			2 & 1
+		\end{pmatrix}$.
+\begin{parts}
+	\part Calculeu la SVD de la matriu $A$.
+	\part Quins són els VAPS de la matriu $AA^{T}$? i els VEPs?
+\end{parts}
+	\begin{solution}
+		\begin{parts}
+			\part $S = A^{\top} A = 
+			\begin{pmatrix}
+				1 & 2 & 2\\
+				2 & 2 & 1
+			\end{pmatrix}
+			\begin{pmatrix}
+				1 & 2\\
+				2 & 2\\
+				2 & 1
+			\end{pmatrix} =
+			\begin{pmatrix}
+				9 & 8\\
+				8 & 9
+			\end{pmatrix}$. Els seus VAPS són les arrels del
+			polinomi característic
+			\[
+				p_{S}(\lambda) = \det\left(S - \lambda
+					I_{2}\right) =
+					\lambda^{2} - 18\lambda + 17 
+					= \left(\lambda - 17\right)
+					\left(\lambda - 1\right),
+			\]
+			i.e., $\lambda_{1} = 17 \ge \lambda_{2} = 1$, i els
+			valors singulars són doncs: $\sigma_{1} =
+			\sqrt{17}\ge\sigma_{2} = 1$. Els
+			VEPs de $S$ vénen donats per
+			\begin{align*}
+				v_{1}\in\kernel\left(S - \sigma_{1}^{2} I_{2}\right) &=
+			\kernel\left(A^{\top} A - 17\cdot I_{2}\right) = 
+			\kernel \begin{pmatrix}
+				-8 & 8\\
+				\phantom{-}8 & 8
+			\end{pmatrix}
+			=
+			\spanset{%
+				\frac{\sqrt{2}}{2}\left(1,1\right)^{\top}%
+			},
+			\end{align*}
+			i podem agafar: $v_{1}^{\top} =
+			\dfrac{\sqrt{2}}{2}\left(1,1\right)$.
+			\begin{align*}
+				v_{2}\in\kernel\left(%
+          S - \sigma_{2}^{2} I_{2}%
+				\right) &= 
+				\kernel\left(%
+          A^{\top} A - 1\cdot I_{2}%
+				\right) =
+					\kernel\begin{pmatrix}
+						8 & \phantom{-}8\\
+						8 & -8 
+					\end{pmatrix}
+					= \spanset{%
+						\frac{\sqrt{2}}{2}
+							\left(-1,1\right)^{\top}%
+						},
+			\end{align*}
+      i podem agafar: $v_{2}^{\top} = 
+      \dfrac{\sqrt{2}}{2}\left(-1,1\right)$. La
+			matriu $V$ resulta:
+			\[
+				V = \frac{\sqrt{2}}{2}\begin{pmatrix}
+					1 & -1\\
+					1 & \phantom{-}1
+				\end{pmatrix}.
+			\]
+			Busquem els vectors $u_{1}$, $u_{2}$, i $u_{3}$. En
+			aquest cas, $r = \rank A = 2$; per tant els vectors
+			$u_{1}$ i $u_{2}$ vénen donats directament de la
+			definició~\eqref{eq:u1...ur}, i.e.,
+			\begin{align}
+				u_{1} &= \frac{1}{\sigma_{1}} A v_{1}
+				= \frac{\sqrt{17}}{17}\cdot\frac{\sqrt{2}}{2}
+					\begin{pmatrix}
+						1 & 2\\
+						2 & 2\\
+						2 & 1
+					\end{pmatrix}
+					\begin{pmatrix}
+					 	1\\
+						1
+				\end{pmatrix}
+				= \frac{\sqrt{34}}{34}
+				  \begin{pmatrix}
+					  3\\
+					  4\\
+					  3
+				  \end{pmatrix},\label{eq:exemple-2-u1}\\[5pt]
+				u_{2} &= \frac{1}{\sigma_{2}} A v_{2} 
+				= \frac{\sqrt{2}}{2}
+					\begin{pmatrix}
+						1 & 2\\
+						2 & 2\\
+						2 & 1
+					\end{pmatrix}
+					\begin{pmatrix}
+					 	-1\\
+						\phantom{-}1
+				 \end{pmatrix}
+				 = \frac{\sqrt{2}}{2} 
+				 \begin{pmatrix}
+					\phantom{-}1\\
+					\phantom{-}0\\
+					-1
+				\end{pmatrix}.\label{eq:exemple-2-u2}
+			\end{align}
+			A continuació completem els vectors $u_{1}$ i
+			$u_{2}$ donats per~\eqref{eq:exemple-2-u1}
+			i~\eqref{eq:exemple-2-u2} respectivament. Prenem,
+			per exemple $\xi^{\top} = (0,0,1)$, que és
+			linealment independent amb $u_{1}$, $u_{2}$;
+			l'ortogonalitzem respecte d'aquests dos vectors:
+			\[
+			 	\eta = \xi - \langle u_{1}, \xi\rangle u_{1} 
+				- \langle u_{2}, \xi\rangle u_{2} =
+				\begin{pmatrix}
+					0\\
+					0\\
+					1
+				\end{pmatrix} -
+				\frac{3}{34}
+				  \begin{pmatrix}
+					  3\\
+					  4\\
+					  3
+				  \end{pmatrix}
+				  + \frac{1}{2}
+				 \begin{pmatrix}
+					\phantom{-}1\\
+					\phantom{-}0\\
+					-1
+				\end{pmatrix}  
+%				 = \begin{pmatrix}
+%					0 - 9 / 34 + 1 / 2\\
+%					0 - 12 / 34\\
+%					1 - 9 / 34 - 1 / 2
+%				\end{pmatrix}
+				= \frac{1}{17}
+				\begin{pmatrix}
+					\phantom{-}4\\
+					-6\\
+					\phantom{-}4
+				\end{pmatrix},
+			\]
+			i agafem com $u_{3}$ aquest últim vector
+			normalitzat, i.e., 
+			\begin{equation}
+				u_{3} =
+				\dfrac{\eta}{\|\eta\|_{2}} = 
+				\frac{\sqrt{17}}{17}
+				\begin{pmatrix}
+					\phantom{-}2\\
+					-3\\
+					\phantom{-}2
+				\end{pmatrix};
+				\label{eq:exemple-2-u3}
+			\end{equation}
+			 de manera que $\left\{ u_{1}, u_{2}, u_{3}
+			 \right\}$ formen una base ortonormal de~$\R^{3}$.
+			 Finalment, tenim que la matriu $U$ resulta,
+			\[
+				U = \frac{1}{34}
+				\begin{pmatrix}
+					3\sqrt{34} & \phantom{-}17\sqrt{2} &
+					\phantom{-}4\sqrt{17}\\
+					4\sqrt{34} & \phantom{-}0 & -6\sqrt{17}\\
+					3\sqrt{34} & -17\sqrt{2} &
+					\phantom{-}4\sqrt{17}
+				\end{pmatrix}.
+			\]
+			La descomposició SVD trobada de la matriu $A$ és,
+			$A = U\Sigma V^{\top}$, amb
+			\[
+				U = \frac{1}{34}
+					\begin{pmatrix}
+						3\sqrt{34} & \phantom{-}17\sqrt{2} &
+						\phantom{-}4\sqrt{17}\\
+						4\sqrt{34} & \phantom{-}0 & -6\sqrt{17}\\
+						3\sqrt{34} & -17\sqrt{2} &
+						\phantom{-}4\sqrt{17}
+					\end{pmatrix},\ \ 
+			   \Sigma = \left(\begin{array}{cc}
+						\sqrt{17} &  \\
+			          	    & 1\\ \hline
+				              0 & 0
+			   		  \end{array}\right),\ \
+  			        V = \frac{\sqrt{2}}{2}
+					\begin{pmatrix}
+						1 & -1\\
+						1 & \phantom{-}1
+					\end{pmatrix}.
+			\]
+			En efecte,
+			\begin{align*}
+				U\Sigma V^{\top} &=
+				\frac{1}{34}\cdot\frac{\sqrt{2}}{2}
+					\begin{pmatrix}
+						3\sqrt{34} & \phantom{-}17\sqrt{2} &
+						\phantom{-}4\sqrt{17}\\
+						4\sqrt{34} & \phantom{-}0 & -6\sqrt{17}\\
+						3\sqrt{34} & -17\sqrt{2} &
+						\phantom{-}4\sqrt{17}
+					\end{pmatrix}
+			   	\left(\begin{array}{cc}
+						\sqrt{17} &  \\
+			                & 1\\ \hline
+				            0 & 0
+			   		  \end{array}\right)
+					\begin{pmatrix}
+						\phantom{-}1 & 1\\
+						-1           & 1
+					\end{pmatrix}\\[5pt]
+						 &= \frac{1}{34}
+						 \begin{pmatrix}
+						    51 & \phantom{-}17\\
+					            68 & \phantom{-}0\\
+						    51 & -17
+					    \end{pmatrix}
+					    \begin{pmatrix}
+						    \phantom{-}1 & 1\\
+						    -1 & 1
+					    \end{pmatrix}
+						 = \frac{1}{34}\begin{pmatrix}
+						    34 & 68\\
+						    68 & 68\\
+						    68 & 34
+					    \end{pmatrix}
+					    = \begin{pmatrix}
+						    1 & 2\\
+						    2 & 2\\
+						    2 & 1 
+					    \end{pmatrix} = A.
+			\end{align*}
+			\part Els vaps de $A A^{\top}$ són $\mu_{1} =
+			\lambda_{1} = \sigma_{1}^{2} = 17$, $\mu_{2} =
+			\lambda_{2} = \sigma_{2}^{2} = 1$, i $\mu_{3} = 0$,
+			mentre que els respectius VEPs són $u_{1}$, $u_{2}$,
+			i $u_{3}$ (i.e., les columnes de la matriu $U$,
+			vectors~\eqref{eq:exemple-2-u1},
+			\eqref{eq:exemple-2-u2} i~\eqref{eq:exemple-2-u3}). 
+			En efecte:
+			\begin{align*}
+				\left( A A^{\top} - \mu_{1}
+				I_{3}\right) u_{1} &=
+				\frac{\sqrt{34}}{34}\left(\begin{pmatrix}
+						1 & 2\\
+						2 & 2\\
+						2 & 1
+					\end{pmatrix}
+					\begin{pmatrix}
+						1 & 2 & 2\\
+						2 & 1 & 1
+					\end{pmatrix} 
+					- 17\cdot\begin{pmatrix}
+						1 &     &  \\
+						  &  1  &  \\
+						  &     &  1
+					\end{pmatrix}
+					\right)
+					\begin{pmatrix}
+						3\\
+						4\\
+						3
+					\end{pmatrix}\\[5pt]
+				        &= \frac{\sqrt{34}}{34}
+				\left(%
+					\begin{pmatrix}
+						5 & 6 & 4\\
+						6 & 8 & 6\\
+						4 & 6 & 5
+					\end{pmatrix}
+					- \begin{pmatrix}
+						17 &    &   \\
+						   & 17 &   \\
+						   &    &  17
+					\end{pmatrix}
+				\right)
+					\begin{pmatrix}
+						3\\
+						4\\
+						3
+					\end{pmatrix}\\[5pt]
+					&= \frac{\sqrt{34}}{34}
+					\begin{pmatrix}
+						-12 & \phantom{-}6 &
+						\phantom{-}4\\
+						\phantom{-}6 & -9 &
+						\phantom{-}6\\
+						\phantom{-}4 & \phantom{-}6
+							     & -12
+					\end{pmatrix}
+					\begin{pmatrix}
+						3\\
+						4\\
+						3
+					\end{pmatrix}
+					= \frac{\sqrt{34}}{34}
+					\begin{pmatrix}
+						-36 + 24 + 12\\
+						\phantom{-}18 - 36 + 18\\
+						\phantom{-}12 + 24 - 36
+					\end{pmatrix}
+					= \begin{pmatrix}
+						0\\
+						0\\
+						0
+					\end{pmatrix},%\\[5pt]
+      \end{align*}
+      \begin{align*}
+				\left(A A^{\top} - \mu_{2}
+					I_{3}\right) u_{2} &= 
+				\frac{\sqrt{2}}{2}\left(
+					\begin{pmatrix}
+						1 & 2\\
+						2 & 2\\
+						2 & 1
+					\end{pmatrix}
+					\begin{pmatrix}
+						1 & 2 & 2\\
+						2 & 1 & 1
+					\end{pmatrix} 
+					- 1\cdot \begin{pmatrix}
+						1 &     &  \\
+						  &  1  &  \\
+						  &     &  1
+					\end{pmatrix}
+					\right)
+					\begin{pmatrix}
+						\phantom{-}1\\
+						\phantom{-}0\\
+						-1
+					\end{pmatrix}\\[5pt]
+				         &= \frac{\sqrt{2}}{2} 
+					 \left(%
+					\begin{pmatrix}
+						5 & 6 & 4\\
+						6 & 8 & 6\\
+						4 & 6 & 5
+					\end{pmatrix}
+					- \begin{pmatrix}
+						1 &    &   \\
+						  & 1  &   \\
+						  &    & 1
+					  \end{pmatrix}
+					\right)
+					\begin{pmatrix}
+						\phantom{-}1\\
+						\phantom{-}0\\
+						-1
+					\end{pmatrix}\\[5pt]
+					 &= \frac{\sqrt{2}}{2}
+					 \begin{pmatrix}
+						 4 & 6 & 4\\
+						 6 & 7 & 6\\
+						 4 & 6 & 4
+					 \end{pmatrix}
+					\begin{pmatrix}
+						\phantom{-}1\\
+						\phantom{-}0\\
+						-1
+					\end{pmatrix} =
+					\frac{\sqrt{2}}{2}
+					\begin{pmatrix}
+						4 - 4\\
+						6 - 6\\
+						4 - 4
+					\end{pmatrix}
+					=  \begin{pmatrix}
+						0\\
+						0\\
+						0
+					\end{pmatrix},%\\[5pt]
+        \end{align*}
+          \begin{align*}
+				\left(A A^{\top} - \mu_{3}
+					I_{3}\right) u_{3} &=
+					\frac{\sqrt{17}}{17}
+					\left(%
+					\begin{pmatrix}
+						1 & 2\\
+						2 & 2\\
+						2 & 1
+					\end{pmatrix}
+					\begin{pmatrix}
+						1 & 2 & 2\\
+						2 & 1 & 1
+					\end{pmatrix} 
+					- 0\cdot \begin{pmatrix}
+						1 &     &  \\
+						  &  1  &  \\
+						  &     &  1
+					\end{pmatrix}
+				\right)
+					\begin{pmatrix}
+						\phantom{-}2\\
+						-3\\
+						\phantom{-}2
+					\end{pmatrix}\\[5pt]
+				 &= \frac{\sqrt{17}}{17}
+					\begin{pmatrix}
+						5 & 6 & 4\\
+						6 & 8 & 6\\
+						4 & 6 & 5
+					\end{pmatrix}
+					\begin{pmatrix}
+						\phantom{-}2\\
+						-3\\
+						\phantom{-}2
+					\end{pmatrix}
+					= \frac{\sqrt{17}}{17}
+					\left(\!\!\!\!
+					\begin{array}{r}
+						10 - 18 + 8\\
+						12 - 24 + 12\\
+						8 - 18 + 10
+					\end{array}\!\!
+					\right)
+					= \begin{pmatrix}
+						0\\
+						0\\
+						9
+					\end{pmatrix}.
+			\end{align*}
+		\end{parts}
+	\end{solution}
+%
+\question (Problema 12). Calculeu la SVD de la matriu 
+$A = \begin{pmatrix}
+	2 & -1 & 0\\\
+	1 & \phantom{-}0 & 1
+\end{pmatrix}$.
+%
+
+\begin{solution}
+	$S = A^{\top} A = \begin{pmatrix}
+		\phantom{-}2 & 1\\
+		          -1 & 0\\
+		\phantom{-}0 & 1
+	\end{pmatrix}
+	\begin{pmatrix}
+		2 & -1  & 0\\
+		1 & \phantom{-}0 & 1
+	\end{pmatrix} = 
+	\begin{pmatrix}
+		\phantom{-}5 & -2 & 1\\
+		-2 & \phantom{-}1 & 0\\
+		\phantom{-}1 &\phantom{-}0 & 1
+	\end{pmatrix}$.
+	Els seus VAPs són les arrels del polinomi caracteristic
+	\begin{align*}
+		p_{S}\left(\lambda\right) &= \det\left(S - \lambda
+			I_{3}\right) =
+			\begin{vmatrix} 
+				5 - \lambda & -2 & 1\\
+				-2 & 1 - \lambda & 0\\
+				\phantom{-}1 & 0 & 1 - \lambda
+				\end{vmatrix} = 
+				\begin{vmatrix}
+					-2 & 1\\
+					1 - \lambda & 0\\
+				\end{vmatrix} +
+				\left(1-\lambda\right)
+				\begin{vmatrix}
+					5 - \lambda & -2\\
+					-2 & 1 - \lambda
+        \end{vmatrix}\\[5pt]
+					  &= \left(\lambda - 1\right) - 
+					  \left(\lambda - 1\right)
+					  \left(\left(\lambda - 5\right)
+						  \left(\lambda - 1\right)
+						  - 4\right)
+				= \left(\lambda - 1\right)
+			   	   \left(1 - \left(\lambda - 5\right)
+             \left(\lambda - 1\right) + 4\right)\\[5pt]
+					  &=  -\left(\lambda - 1\right)
+					  \left(\left(\lambda - 5\right)
+						  \left(\lambda - 1\right)
+						  - 5\right)
+					  = -\left(\lambda - 1\right)
+				\left(\lambda^{2} - 6\lambda\right)
+					  = -\lambda\left(\lambda - 1\right)
+				\left(\lambda - 6\right),
+	\end{align*}
+  i.e., $\lambda_{1} = 6\ge\lambda_{2} = 1\ge\lambda_{3} = 0$, i els valors
+  singulars són doncs: $\sigma_{1} = \sqrt{\lambda_{1}} = \sqrt{6}\ge
+  \sigma_{2} = \sqrt{\lambda_{2}} = 1 > \sigma_{3} = 0$. Els VEPs de $S$
+  vénen donats per
+  \begin{align*}
+    v_{1}\in\kernel\left(S - \sigma^{2}_{1} I_{3}\right) &=
+      \kernel\left(A^{\top} A - 6\cdot I_{3}\right) =
+      \kernel
+        \begin{pmatrix}
+          -1 & -2 & \phantom{-}1\\
+          -2 & -5 & \phantom{-}0\\
+		      \phantom{-}1 &\phantom{-}0 & -5 
+	      \end{pmatrix} =
+      \spanset{\frac{\sqrt{30}}{30}\left(5, -2, 1\right)^{\top}},
+  \end{align*}
+  i podem agafar: $v_{1}^{\top} = \dfrac{\sqrt{30}}{30}\left(5, -2,
+  1\right)$.
+  \begin{align*}
+    v_{2}\in\kernel\left(S-\sigma^{2}_{2}I_{3}\right) &= 
+    \kernel\left(A^{\top}A - 1\cdot I_{3}\right) = 
+    \kernel
+    \begin{pmatrix}
+      \phantom{-}4 & -2 & \phantom{-}1\\
+      -2 & \phantom{-}0 & \phantom{-}0\\
+          \phantom{-}1 & \phantom{-}0 & \phantom{-}0 
+    \end{pmatrix} =
+    \spanset{\frac{\sqrt{5}}{5}\left(0, 1, 2\right)^{\top}},
+  \end{align*}
+  i podem agafar: $v_{2}^{\top} = \dfrac{\sqrt{5}}{5}\left(0,1,2\right)$.
+  \begin{align*}
+    v_{3}\in\kernel\left(S - \sigma_{3}^{2} I_{3}\right) &=
+    \kernel\left(A^{\top} A - 0\cdot I_{3}\right) = 
+    \kernel
+    \begin{pmatrix}
+       \phantom{-}5 & -2 & \phantom{-}1\\
+       -2 & \phantom{-}1 & \phantom{-}0\\
+          \phantom{-}1 & \phantom{-}0 & \phantom{-}1 
+    \end{pmatrix}
+    = \spanset{\frac{\sqrt{6}}{6}\left(1,2,-1\right)^{\top}},
+  \end{align*}
+  i poden agafar: $v_{3}^{\top} = \dfrac{\sqrt{6}}{6}\left(1,2,-1\right)$.
+  La matriu $V$ resulta:
+  \begin{displaymath}
+    V = \frac{1}{30}
+    \left(\!\!\!\!
+      \begin{array}{rrr}
+        5\sqrt{30} & 0 & 5\sqrt{6}\\
+        -2\sqrt{30} & 6\sqrt{5} & 10\sqrt{6}\\
+        \sqrt{30} & 12\sqrt{5} & -5\sqrt{6}
+      \end{array}
+    \!\right).
+  \end{displaymath}
+  Busquem els vectors $u_{1}$ i $u_{2}$. En aquest cas $r = \rank A = 2 =
+  m$, així que tots dos vectors s'obtenen directament de la
+  definició~\eqref{eq:u1...ur}, i.e.,
+  \begin{align*}
+    u_{1} &= \frac{1}{\sigma_{1}} A v_{1}
+        = \frac{1}{\sqrt{6}}
+          \cdot\frac{\sqrt{30}}{30}
+      \begin{pmatrix}
+          2 & -1 & 0\\
+          1 & \phantom{-}0 & 1
+        \end{pmatrix}
+        \begin{pmatrix}
+          \phantom{-}5\\
+          -2\\
+          \phantom{-}1
+        \end{pmatrix} 
+        = \frac{\sqrt{5}}{30}
+        \begin{pmatrix}
+          12\\
+          6
+        \end{pmatrix},\\[5pt]
+    u_{2} &=  \frac{1}{\sigma_{2}} A v_{2}
+           = \frac{\sqrt{5}}{5}
+      \begin{pmatrix}
+          2 & -1 & 0\\
+          1 & \phantom{-}0 & 1
+        \end{pmatrix}
+        \begin{pmatrix}
+          0\\
+          1\\
+          2
+        \end{pmatrix}
+        = \frac{\sqrt{5}}{5}
+        \begin{pmatrix}
+          -1\\
+          \phantom{-}2
+        \end{pmatrix}.
+  \end{align*}
+  $\left\{u_{1}, u_{2}\right\}$ formen una base ortogonal de $\R^{2}$, de
+  manera que la matriu $U$ resulta:
+  \begin{displaymath}
+    U = \frac{\sqrt{5}}{30}
+      \begin{pmatrix}
+        12 & -6\\
+        6 & \phantom{-}12
+      \end{pmatrix}.
+  \end{displaymath}
+  La descomposició trobada de la matriu $A$ és, $A = U\Sigma V^{\top}$, amb
+  \begin{displaymath}
+    U = \frac{\sqrt{5}}{30}
+      \begin{pmatrix}
+        12 & -6\\
+        6 & \phantom{-}12
+      \end{pmatrix}, \ \
+    \Sigma = \begin{pmatrix}
+      \sqrt{6} & 0 & 0\\
+      0 & 1 & 0
+    \end{pmatrix}, \ \
+    V = \frac{1}{30}
+    \left(\!\!\!\!
+      \begin{array}{rrr}
+        5\sqrt{30} & 0 & 5\sqrt{6}\\
+        -2\sqrt{30} & 6\sqrt{5} & 10\sqrt{6}\\
+        \sqrt{30} & 12\sqrt{5} & -5\sqrt{6}
+      \end{array}
+    \!\right).
+  \end{displaymath}
+  En efecte,
+  \begin{align*}
+    U\Sigma V^{\top} &= 
+    \frac{\sqrt{5}}{30}\cdot\frac{1}{30}
+      \begin{pmatrix}
+        12 & -6\\
+        6 & \phantom{-}12
+      \end{pmatrix} 
+      \begin{pmatrix}
+         \sqrt{6} & 0 & 0\\
+              0 & 1 & 0
+      \end{pmatrix}
+    \left(\!\!
+      \begin{array}{rrr}
+        5\sqrt{30} & -2\sqrt{30} & \sqrt{30}\\
+         0 & 6\sqrt{5} & 12\sqrt{5}\\
+        5\sqrt{6} & 10\sqrt{6} & -5\sqrt{6}
+      \end{array}
+    \!\right)\\[5pt]
+    &= \frac{1}{30^{2}}
+    \begin{pmatrix}
+      12 & -6\\
+      6 & \phantom{-}12
+    \end{pmatrix}
+      \begin{pmatrix}
+        150 & -60 & 30\\
+        0 & \phantom{-}30 & 60
+    \end{pmatrix}
+    = \frac{1}{900}
+    \left(\!\!\!
+      \begin{array}{rrr}
+         1800 & -900 & 0\\
+          900 & 0 & 900
+      \end{array}\!\!
+    \right)\\[5pt]
+    &=  \left(\!\!\!
+      \begin{array}{rrr}
+         2 & -1 & 0\\
+         1  & 0 & 1
+      \end{array}\!\!
+    \right) = A.
+  \end{align*}
+\end{solution}
+  \begin{rem}
+	  Per a la descomposició SVD de la matriu $A$ de l'exercici hem
+	  aplicat el procediment directe escrit als punts~\eqref{svd:b1},
+	  \eqref{svd:b2}, i~\eqref{svd:b3} de la remarca~\ref{rem:2}.
+	  Exercici: calculeu la descomposició SVD de la matriu $A$ aplicant
+	  la SVD reduïda a la matriu $B = A^{\top}$, tal com es descriu al
+	  punt~\eqref{svd:a} de la remarca~\ref{rem:2}.
+  \end{rem}
+
+\end{questions}
+
+\bibliographystyle{alpha}
+\nocite{gemini_svd_2026}
+\nocite{LazaroOP2014}
+\bibliography{refs}
+
+\end{document}
+
+% Info adicional
+% Com citem el greball de Google / Gemini?
+%
+% 1. Formato BibTeX (Ideal para tu documento .tex)
+%
+% Si manejas un archivo .bib para la bibliografía de tu curso, puedes
+% incluir una entrada de tipo @misc como esta: Fragment de codi
+% @misc{gemini_svd_2026,
+%   author       = {Gemini},
+%   title        = {Asistencia en la transcripción, traducción y 
+%                   maquetación de apuntes sobre el Teorema SVD},
+%   developer    = {Google},
+%   year         = {2026},
+%   howpublished = {Generado por IA generativa},
+%   note         = {Basado en el material original de M.DIE / J. Demmel. 
+%                   Consultado el 22 de mayo de 2026}
+% }
+%
+% 2. Formato APA (7.ª edición)
+%
+% Si tus guías docentes o apuntes siguen las normas APA, la estructura
+% estándar para herramientas de IA es la siguiente: Google. (2026). Gemini
+% (Versión de mayo de 2026) [Modelo de lenguaje extenso]. Asistencia en
+% formato y traducción de apuntes matemáticos sobre Descomposició en Valors
+% Singulars (SVD).  3. Formato MLA (9.ª edición) Si prefieres el estilo
+% MLA, puedes estructurarlo así: "Transcripción y formato de apuntes sobre
+% SVD." Gemini, versión de mayo de 2026, Google, 22 mayo 2026. Herramienta
+% de IA generativa utilizada para la edición de código LaTeX.
+% 
+% Una pequeña sugerencia de transparencia
+% =======================================
+% Como el mérito intelectual del teorema y los ejercicios pertenece a los
+% autores originales y a tu labor docente, en la primera página de tus
+% apuntes o en eL pie de página del documento puedes poner una nota sencilla
+% como esta: Nota: Este documento ha sido transcrito y editado en código
+% LaTeX con la asistencia del modelo de IA Gemini (Google, 2026), tomando
+% como base los apuntes de la asignatura.  ¡Mucho éxito a tus estudiantes con
+% el álgebra lineal y la descomposició en valors singulars!
