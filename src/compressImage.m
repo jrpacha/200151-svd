@@ -43,3 +43,19 @@ close(1:q);
 
 fprintf('Important Notice: ')
 fprintf('No animals were harmed in the making of this script.\n')
+
+
+% Output
+%#SV: 5 (of 337). Intro to continue...
+%#SV: 25 (of 337). Intro to continue...
+%#SV: 50 (of 337). Intro to continue...
+%#SV: 75 (of 337). Intro to continue...
+%#SV: 100 (of 337). Intro to continue...
+%#Components (pixels in B/W) of the image: 250000 (500 x 500)
+%  #SV    #Components   Ratio (%)
+%    5           5005        2.00
+%   25          25025       10.01
+%   50          50050       20.02
+%   75          75075       30.03
+%  100         100100       40.04
+%Intro to close all windows...
