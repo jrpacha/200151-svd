@@ -53,7 +53,8 @@ def main():
         fn = fn + 1
         
         if i == num_pixels[-1]:
-            titulo = "Fig %d. Foto original--valors singulars = %s (de %d)" % (fn, np.count_nonzero(D), rk)
+            titulo = "Fig %d. Foto original--valors singulars = %s (de %d)" % 
+                (fn, np.count_nonzero(D), rk)
         else:
             titulo = "Fig %d. Valors singulars = %s (de %d)" % (fn, i, rk)
 
