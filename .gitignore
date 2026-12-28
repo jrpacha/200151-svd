@@ -224,3 +224,5 @@ __marimo__/
 
 # Exclude .DS_Store
 **/.DS_Store
+
+src/koshka_svd.png
