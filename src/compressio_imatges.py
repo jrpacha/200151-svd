@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 import matplotlib.pyplot as plt
 import numpy as np
 import numpy.linalg as LA
@@ -24,22 +22,22 @@ fig, axes = plt.subplots(3, 2, figsize=(10, 15))
 
 def main():
     """
-    Aplicació de la descomposició SVD a la compressió d'una imatge, Es
-    guarden les imatges obtingudes amb un nombre creixent de valors
-    singulars es guarden en un fitxer .png, juntament amb la fotografia
+    Aplicació de la descomposició SVD a la compressió d'una imatge.
+    Les imatges obtingudes, amb un nombre creixent de valors
+    singulars, es guarden en un fitxer .png, juntament amb la fotografia
     original.
     """
 
-    U, D, V = LA.svd(matriu_imatge)
+    mat_u, mat_d, mat_v = LA.svd(matriu_imatge)
 
     m, n = matriu_imatge.shape
 
     pixels_total = m * n
     mn1 = m + n + 1
 
-    print(f"Dimensions de la matriu U: {U.shape}")
-    print(f"Dimensions de la matriu D: {D.shape}")
-    print(f"Dimensions de la matriu V: {V.shape}")
+    print(f"mat_dimensions de la matriu U: {mat_u.shape}")
+    print(f"mat_dimensions de la matriu D: {mat_d.shape}")
+    print(f"mat_dimensions de la matriu V: {mat_v.shape}")
     print()
 
     plt.subplots_adjust(bottom=0.1, top=0.9, wspace=0.2, hspace=0.1)
@@ -51,7 +49,9 @@ def main():
 
     for i, p in zip(num_pixels, posicio):
         # Reconstruïm la imatge:
-        imatge_rec = np.matrix(U[:, :i]) @ np.diag(D[:i]) @ np.matrix(V[:i, :])
+        imatge_rec = (
+            np.matrix(mat_u[:, :i]) @ np.diag(mat_d[:i]) @ np.matrix(mat_v[:i, :])
+        )
 
         st = i * mn1
         taula.append([i, st, 100 * st / pixels_total])
@@ -61,14 +61,14 @@ def main():
         fn += 1
 
         if i == num_pixels[-1]:
-            titol = "Fig. %d. #VS = %d (de %d)" % (fn, np.count_nonzero(D), rk)
+            titol = f"Fig. {fn:d}. #VS = {np.count_nonzero(mat_d):d} (de {rk:d})"
         else:
-            titol = "Fig. %d. #VS = %d (de %d)" % (fn, i, rk)
+            titol = f"Fig. {fn:d}. #VS = {i:d} (de {rk:d})"
 
         axes[p].set_title(titol)
 
     print("\t Taula de Compressió")
-    taula_df = pd.DataFrame(taula, columns=["#VS", "#Components", "Ratio (%)"])
+    taula_df = pd.mat_dataFrame(taula, columns=["#VS", "#Components", "Ratio (%)"])
     print(taula_df)
 
     fig.savefig(FILE_IM, bbox_inches="tight")
